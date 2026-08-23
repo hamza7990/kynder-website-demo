@@ -217,11 +217,31 @@ authored here; we build the plumbing + English/Arabic interface labels + fallbac
     `/en/questions#q-03` still lands on `/ar/questions` (page-level). Enhance with a
     client hash-carry if wanted; not required for A2.
 
-- [ ] **Slice 6 — Content model migration**: additive nullable `*Ar` columns
-  (`questionAr`, `stepsAr`, `titleAr`, `blurbAr`, coach `bioAr`/`titleAr`) +
-  Prisma migration + seed update (no Arabic values yet) + app-layer fallback
-  (`ar ?? en`) + admin side-by-side EN/AR fields flagged "untranslated". Static
-  `src/data/*.ts` copy gets parallel Arabic fields (empty in A2).
+- [x] **Slice 6 — Content model migration** (commits `15d5217` plumbing, `a10a6a8`
+  admin UI). Decisions Option A + Option 1 approved 2026-08-23 (see DECISIONS.md).
+  - **Schema + migration `0003_arabic_content`** (additive, nullable ONLY):
+    `Question.questionAr`, `Question.stepsAr`, `Topic.titleAr`, `Topic.blurbAr`,
+    `User.titleAr`, `User.bioAr`. No English column altered/renamed/dropped.
+    **Reversible:** `down.sql` in the migration folder + a documented two-step
+    rollback (`prisma db execute down.sql` → `prisma migrate resolve
+    --rolled-back 0003_arabic_content`). Applied via `migrate deploy`; DB verified
+    (columns present, all NULL, English rows byte-identical).
+  - **Read-time fallback** (`src/lib/content.ts`): `getQuestionsContent(locale)` /
+    `getTopicsContent(locale)` prefer the `*Ar` value under `ar` when present &
+    non-blank, else English — never a blank render. Locale threaded from the
+    home/questions/topics pages. Inert in A2 (no Arabic authored).
+  - **Static `src/data`** types gain optional `*Ar` fields (absent in A2, so the
+    English objects are unchanged → **verbatim snapshots pass identically before
+    and after**, proving English is byte-identical).
+  - **Seed** stays idempotent and DELIBERATELY never writes `*Ar`. Proved
+    empirically: a simulated admin Arabic edit survived a re-seed, English
+    unchanged, counts 10/15, then reverted to NULL (A2 ships zero Arabic).
+  - **Admin** EN/AR side-by-side on the Questions + Topics CMS, each card flagged
+    **"Untranslated"** while its Arabic is empty (all are, in A2). Arabic inputs
+    are `dir=rtl` + `lang=ar` in the Arabic body font. Empty input → stored NULL.
+  - **Coach `bioAr`/`titleAr`:** columns exist; NO admin UI yet — coach profiles
+    don't render publicly (Workstream B, coaches unseeded), so nothing for the
+    fallback to serve. Deferred to B.
 
 - [ ] **A2 GATE** (report each with real output): both locales render every page;
   switcher preserves page both directions; zero horizontal overflow in Arabic at
@@ -230,9 +250,24 @@ authored here; we build the plumbing + English/Arabic interface labels + fallbac
   not regressed either locale; typecheck+lint+tests+build pass; screenshot every
   page at 375 & 1440 in Arabic. Then stop for owner.
 
-## Cross-session loose ends (not A2, but don't lose them)
-- **`ci.yml` not on `origin/main`** — web-UI add didn't land (verified 404). Open.
-- **local/remote `main` divergence** — `origin/main` tip is `e2a7179` (drop-CI
-  backup commit); local `main` has real `ci.yml` and is ahead in content but
-  diverged. Normal push will be non-fast-forward. Clean fix needs the `workflow`
-  scope, then reconcile. Deferred.
+## Cross-session loose ends (backup integrity)
+**Status 2026-08-23: both remain BLOCKED on one thing — the `workflow` OAuth scope.**
+The active gh token (hamza7990) has `gist, read:org, repo` but **not `workflow`**.
+`origin/main` (`e2a7179`) is the drop-CI backup commit — it dropped `ci.yml`. Because
+main on the remote lacks the file, GitHub rejects *any* push that restores it
+("refusing to allow an OAuth App to create or update workflow `.github/workflows/ci.yml`
+without `workflow` scope") — confirmed empirically this session. So:
+- **`ci.yml` not on `origin/main`** — still absent; cannot be restored without the scope.
+- **local/remote `main` divergence** — `origin/main` = `e2a7179` (1 commit: *only* the
+  ci.yml deletion, no real content); local `main` = `a10a6a8`, 21 real commits ahead.
+  A force-push would cleanly resolve BOTH (drops only the deletion, restores ci.yml) —
+  but it's blocked by the same scope check.
+
+**Backup IS secured** (the important half): all A2 work through Slice 6 is pushed to
+`origin/backup/a2-work-slice6` (with `ci.yml` stripped, since that's the only way to
+push without the scope). Nothing is local-only anymore.
+
+**One-step fix (owner runs it — it's an OAuth browser approval, NOT a PAT paste):**
+`gh auth refresh -h github.com -s workflow` then tell me — I'll force-push local `main`
+to `origin/main` (`--force-with-lease`), which restores `ci.yml` and de-diverges in one
+move. Until then, these wait on that scope; there is no path around GitHub's check.
