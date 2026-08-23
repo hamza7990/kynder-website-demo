@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { TrackLink } from '@/components/analytics/track-link';
 import { buttonVariants, Container } from '@/components/ui';
-import { closingCta, closingLine, heading } from '@/data/questions';
+import { closingCta, closingLine, heading, pillars } from '@/data/questions';
 import { QuestionsExperience } from '@/components/questions/questions-experience';
 import { buildPageMetadata, pageSeo } from '@/data/seo';
 import { isLocale } from '@/i18n/config';
@@ -31,6 +31,17 @@ export default async function QuestionsPage({
   const questions = await getQuestionsContent(locale);
   return (
     <section className="py-section-lg">
+      {/* Warm the decorative pillar figures at idle priority so the one that
+          resolves on open is already cached — it never makes the reader wait.
+          prefetch (not preload) keeps it off the critical path. */}
+      {pillars.map((p) => (
+        <link
+          key={p}
+          rel="prefetch"
+          as="image"
+          href={`/art/pillar-${p.toLowerCase().replace(/[ /]+/g, '-')}.webp`}
+        />
+      ))}
       <FaqJsonLd />
       <Container>
         <h1 className="max-w-[18ch] text-balance font-display text-h2 tracking-display text-navy-deep md:text-display-2">

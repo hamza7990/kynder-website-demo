@@ -165,6 +165,47 @@
   .pulse-live {
     animation: kynder-pulse-glow 2s ease-in-out infinite;
   }
+
+  /* Pillar figure (/questions) — the silhouette that resolves in an open panel.
+     Reveal: a soft clip brush-in from the reading edge + opacity, timed to the
+     panel's own grid expansion (--dur-base) so they read as one motion, settling
+     a beat before the steps finish. Ambient: a barely-there vertical drift that
+     only begins once everything has settled. Compositing: multiply drops the
+     baked cream ground onto any light surface and the radial mask feathers the
+     edges so no rectangle seam shows. RTL mirror + vertical centring live on the
+     wrapper (transforms there), so this element owns only reveal + drift. */
+  @keyframes kynder-figure-reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      opacity: 0.92;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes kynder-figure-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+  .pillar-figure {
+    opacity: 0;
+    mix-blend-mode: multiply;
+    /* Feather ellipse sits fully INSIDE the box (<=100% on every axis) so all
+       four edges reach transparent — no hard rectangle seam even for the figure
+       with the darkest baked ground (courage). */
+    -webkit-mask-image: radial-gradient(78% 80% at 50% 45%, #000 34%, transparent 100%);
+    mask-image: radial-gradient(78% 80% at 50% 45%, #000 34%, transparent 100%);
+    animation:
+      kynder-figure-reveal var(--dur-base) var(--ease-out) forwards,
+      kynder-figure-drift var(--dur-ambient) var(--ease-in-out) 900ms infinite;
+    will-change: transform, clip-path, opacity;
+  }
 }
 
 @layer base {
@@ -178,6 +219,14 @@
       animation: none !important;
       transform: none !important;
       transition: none !important;
+    }
+    /* The figure is content, not motion: kill the reveal + drift but leave it
+       resting in its settled state (its wrapper keeps the centring/mirror). */
+    .pillar-figure {
+      animation: none !important;
+      opacity: 0.92 !important;
+      clip-path: none !important;
+      transform: none !important;
     }
   }
 }

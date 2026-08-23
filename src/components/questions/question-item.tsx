@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { stepsLabel, type Question } from '@/data/questions';
+import { PillarFigure } from './pillar-figure';
 
 export interface QuestionItemProps {
   question: Question;
@@ -66,8 +67,11 @@ export function QuestionItem({ question, open, onToggle, onTriggerKeyDown }: Que
           open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
         )}
       >
-        <div className="overflow-hidden">
-          <div className="pb-8 ps-11 sm:ps-14">
+        <div className="relative overflow-hidden">
+          {/* Decorative pillar figure, in the reading-edge whitespace. Mounted
+              only while open so a single image loads and the reveal replays. */}
+          {open ? <PillarFigure pillar={pillar} /> : null}
+          <div className="relative z-10 pb-8 ps-11 sm:ps-14">
             <p className="mb-4 font-sans text-small font-semibold uppercase tracking-eyebrow text-navy">
               {stepsLabel}
             </p>
