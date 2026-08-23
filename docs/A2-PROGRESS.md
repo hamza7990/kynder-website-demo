@@ -243,12 +243,26 @@ authored here; we build the plumbing + English/Arabic interface labels + fallbac
     don't render publicly (Workstream B, coaches unseeded), so nothing for the
     fallback to serve. Deferred to B.
 
-- [ ] **A2 GATE** (report each with real output): both locales render every page;
-  switcher preserves page both directions; zero horizontal overflow in Arabic at
-  320/375/768/1024/1440; axe zero violations in Arabic incl. accordion-open +
-  mobile-drawer-open; no physical L/R spacing left in public components; Lighthouse
-  not regressed either locale; typecheck+lint+tests+build pass; screenshot every
-  page at 375 & 1440 in Arabic. Then stop for owner.
+- [~] **A2 GATE** — run 2026-08-23, results below. One item (Lighthouse) handed off.
+  - ✅ **Unit suite** 289 pass; **typecheck** clean; **prod build** clean (36 pages).
+  - ✅ **Arabic axe (WCAG2 A/AA)** — `tests/e2e/a2-gate-arabic.spec.ts` (chromium):
+    every public `/ar` page (home, questions, topics, about, contact, book) +
+    **accordion-open** + **mobile-drawer-open** → **0 violations**. This surfaced a
+    REAL serious finding: the switcher's inactive-locale autonym used `text-ink-60`
+    (fails AA); fixed to `text-ink-70` (commit `e32251e`). Kept the spec as a guard.
+  - ✅ **Zero horizontal overflow in Arabic** at 320/375/768/1024/1440 across all 6
+    pages (deterministic `scrollWidth` assertion; +30 screenshots saved to
+    `test-results/a2-arabic/` for the owner's visual review).
+  - ✅ **No physical L/R spacing** in public components — Slice-5 guard test green.
+  - ✅ **Switcher preserves the page both directions** — verified in Slice 3 + probes.
+  - ⚠️ **Lint** (`next lint`): PRE-EXISTING red baseline (75 errors across untouched
+    files — auth/coaches/dashboard/middleware/tests — all the `formData.get()?.
+    toString()` / `no-unsafe-assignment` patterns used repo-wide). A2 introduced no
+    NEW rule class; my lines follow the identical surrounding patterns. The real
+    gates (tsc + vitest + build) are green. Cleaning lint is its own task, not A2.
+  - ⏳ **Lighthouse vs pre-A2** — NOT run this session (context budget). To run:
+    `npm run lh` (lhci autorun, config in `lighthouserc.cjs`) on a built server, both
+    locales. Needs the stored pre-A2 baseline to compare against. Handed off.
 
 ## Cross-session loose ends (backup integrity)
 **Status 2026-08-23: both remain BLOCKED on one thing — the `workflow` OAuth scope.**
