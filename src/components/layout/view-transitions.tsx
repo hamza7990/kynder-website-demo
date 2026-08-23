@@ -33,10 +33,12 @@ export function ViewTransitions() {
   }, [pathname]);
 
   useEffect(() => {
-    const doc = document as Document & {
-      startViewTransition?: (cb: () => Promise<void> | void) => unknown;
-    };
-    if (typeof doc.startViewTransition !== 'function') return;
+    const startViewTransition = (
+      document as Document & {
+        startViewTransition?: (cb: () => Promise<void> | void) => unknown;
+      }
+    ).startViewTransition?.bind(document);
+    if (!startViewTransition) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const original = history.pushState.bind(history);
@@ -64,7 +66,7 @@ export function ViewTransitions() {
       // URL updates now (the old route is still on screen); the transition
       // captures that old DOM, then resolves once React commits the new route.
       original(...args);
-      doc.startViewTransition!(
+      startViewTransition(
         () =>
           new Promise<void>((resolve) => {
             resolveRef.current = resolve;
