@@ -37,7 +37,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
             aria-current={active ? 'true' : undefined}
             className={cn(
               'focus-ring rounded-sm px-2 py-1 transition-colors duration-fast ease-out',
-              active ? 'text-navy-deep' : 'text-ink-60 hover:text-terracotta',
+              active ? 'text-navy-deep' : 'text-ink-70 hover:text-terracotta',
             )}
           >
             <span className="sr-only">{NAME[loc]}</span>
