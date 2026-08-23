@@ -245,8 +245,24 @@
   }
 }
 
+/* View Transitions — a fast (~240ms) cross-fade for page swaps, with morphs for
+   named shared elements (topic card → booking header, question preview → row).
+   The API no-ops where unsupported; the provider also skips it under reduced
+   motion, and this belt-and-braces disables any animation that still runs. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-out);
+}
+
 @layer base {
   @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
     .animate-ambient,
     .animate-float,
     .animate-in-up,

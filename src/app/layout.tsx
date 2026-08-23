@@ -4,6 +4,7 @@ import { Inter, Lora, IBM_Plex_Sans_Arabic, Markazi_Text, Noto_Sans_Arabic } fro
 import '@/styles/globals.css';
 import { Analytics } from '@/components/analytics/analytics';
 import { AppShell } from '@/components/layout/app-shell';
+import { ViewTransitions } from '@/components/layout/view-transitions';
 import { site } from '@/data/site';
 import { pageSeo, ogImage } from '@/data/seo';
 import { getSiteContent } from '@/lib/content';
@@ -111,6 +112,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     >
       <body>
         <Analytics />
+        <ViewTransitions />
         <AppShell site={siteContent} dict={publicDict}>
           {children}
         </AppShell>

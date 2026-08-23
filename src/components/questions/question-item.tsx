@@ -24,7 +24,13 @@ export function QuestionItem({ question, open, onToggle, onTriggerKeyDown }: Que
   const panelId = `q-panel-${no}`;
 
   return (
-    <div id={`q-${no}`} data-state={open ? 'open' : 'closed'} className="scroll-mt-28 border-b border-ink-10">
+    <div
+      id={`q-${no}`}
+      data-state={open ? 'open' : 'closed'}
+      // Morph target for the matching home preview card (same name for this no).
+      style={{ viewTransitionName: `qpreview-${no}` }}
+      className="scroll-mt-28 border-b border-ink-10"
+    >
       {/* h2: sits directly under the page h1 — no skipped level. Visual size is
           set by the utility classes, independent of the heading rank. */}
       <h2 className="m-0">

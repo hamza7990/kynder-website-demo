@@ -36,6 +36,8 @@ export function QuestionsPreview({
                   href={localeHref(locale, `/questions#q-${q.no}`)}
                   className="focus-ring block h-full rounded-lg"
                   aria-label={`${q.no}. ${q.question}`}
+                  // Connects to the matching question row on the full page.
+                  style={{ viewTransitionName: `qpreview-${q.no}` }}
                 >
                   <Card
                     surface="cream"

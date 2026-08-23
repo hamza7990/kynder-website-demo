@@ -42,7 +42,9 @@ export function BookContent() {
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr]">
       <div className="flex flex-col gap-8">
-        <div className="flex flex-col items-start gap-2">
+        {/* Morph target for the topic card the visitor clicked (matching
+            view-transition-name for this slug). */}
+        <div className="flex flex-col items-start gap-2" style={{ viewTransitionName: `topic-${topic.slug}` }}>
           <span className="font-sans text-small font-semibold uppercase tracking-eyebrow text-navy">
             {t('booking.selectedTopicLabel')}
           </span>

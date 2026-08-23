@@ -16,6 +16,9 @@ export function TopicCard({ topic, locale = 'en' }: { topic: Topic; locale?: Loc
       eventProps={{ topic: topic.slug }}
       href={localeHref(locale, `/book?topic=${topic.slug}`)}
       aria-label={topic.title}
+      // Shared-element continuity: this card morphs into the booking page's
+      // selected-topic header (same view-transition-name for this slug).
+      style={{ viewTransitionName: `topic-${topic.slug}` }}
       className={cn(
         'group focus-ring flex h-full flex-col gap-2 rounded-lg border border-cream-card bg-cream p-6',
         'transition-[transform,border-color] duration-fast ease-out',
