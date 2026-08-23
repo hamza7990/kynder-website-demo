@@ -206,6 +206,43 @@
       kynder-figure-drift var(--dur-ambient) var(--ease-in-out) 900ms infinite;
     will-change: transform, clip-path, opacity;
   }
+
+  /* State-moment artwork (404, booking-confirmed, admin empty states). Same
+     multiply + inside-the-box feather compositing as the pillar figures, but a
+     single settle-in reveal on mount and NO ambient loop — one flourish per
+     moment. The arrival variant scales in rather than rising, for the "settling
+     into place" feel of the booking-confirmed peak. */
+  @keyframes kynder-state-reveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes kynder-state-arrival {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .state-figure {
+    opacity: 0;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(82% 84% at 50% 46%, #000 42%, transparent 100%);
+    mask-image: radial-gradient(82% 84% at 50% 46%, #000 42%, transparent 100%);
+    animation: kynder-state-reveal var(--dur-slow) var(--ease-out) 80ms forwards;
+    will-change: transform, opacity;
+  }
+  .state-figure--arrival {
+    animation-name: kynder-state-arrival;
+  }
 }
 
 @layer base {
@@ -226,6 +263,11 @@
       animation: none !important;
       opacity: 0.92 !important;
       clip-path: none !important;
+      transform: none !important;
+    }
+    .state-figure {
+      animation: none !important;
+      opacity: 1 !important;
       transform: none !important;
     }
   }

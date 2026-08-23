@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { buttonVariants, Container } from '@/components/ui';
+import { StateScene } from '@/components/art/state-scene';
 import { book } from '@/data/book';
 import { isLocale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
@@ -10,6 +9,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * The booking-confirmed arrival — the emotional peak of the site. Rebuilt as a
+ * composed moment around the state-arrival artwork (two chairs turned to face
+ * each other inside a circle: a seat held for you), with the confirmation as one
+ * line and a single clear onward action. The art uses the scale-in "settling
+ * into place" reveal.
+ */
 export default async function BookingConfirmedPage({
   params,
 }: {
@@ -18,18 +24,17 @@ export default async function BookingConfirmedPage({
   const resolved = params ? await params : { locale: 'en' };
   const locale = isLocale(resolved.locale) ? resolved.locale : 'en';
   return (
-    <section className="py-section-lg">
-      <Container>
-        <div className="mx-auto flex max-w-[46rem] flex-col items-center gap-6 text-center">
-          <h1 className="font-display text-h2 tracking-display text-navy-deep md:text-display-2">
-            {book.confirmed.heading}
-          </h1>
-          <p className="max-w-[54ch] text-lead text-ink-80">{book.confirmed.body}</p>
-          <Link href={localeHref(locale, '/questions')} className={buttonVariants({ variant: 'primary', size: 'md' })}>
-            {book.confirmed.cta}
-          </Link>
-        </div>
-      </Container>
-    </section>
+    <StateScene
+      artSrc="/art/state-arrival.webp"
+      artWidth={1600}
+      artHeight={1195}
+      artClassName="max-w-[460px]"
+      arrival
+      title={book.confirmed.heading}
+      line={book.confirmed.body}
+      actions={[
+        { label: book.confirmed.cta, href: localeHref(locale, '/questions'), variant: 'primary' },
+      ]}
+    />
   );
 }

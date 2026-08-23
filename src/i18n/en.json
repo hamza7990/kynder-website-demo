@@ -146,6 +146,8 @@
     "showing": "Showing {shown} of {total} Sessions",
     "noMatchTitle": "No matching bookings found.",
     "noMatchHint": "Try adjusting your search query or status filter.",
+    "empty": "No bookings yet.",
+    "emptyHint": "New client requests and sessions you add will appear here.",
     "topicInline": "Topic:",
     "copyEmailTitle": "Click to copy email",
     "copyPhoneTitle": "Click to copy phone",

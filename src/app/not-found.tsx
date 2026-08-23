@@ -1,11 +1,11 @@
-import Link from 'next/link';
-import { buttonVariants, Container } from '@/components/ui';
+import { StateScene } from '@/components/art/state-scene';
 import { getPublicT } from '@/i18n/public/server';
 import { localeHref } from '@/lib/i18n/locale-path';
 
 // Global fallback 404 for non-localized contexts (English). Public routes under
 // /[locale] use src/app/[locale]/not-found.tsx, which is locale-aware. Both draw
-// their chrome from the public interface dictionary (single source).
+// their chrome from the public interface dictionary and the same illustrated
+// state moment (state-not-found).
 export default function NotFound() {
   const t = getPublicT('en');
   const links = [
@@ -13,29 +13,19 @@ export default function NotFound() {
     { label: t('notFound.bookLabel'), href: '/book' },
   ];
   return (
-    <section className="py-section-lg">
-      <Container>
-        <div className="mx-auto flex max-w-[46rem] flex-col items-center gap-6 text-center">
-          <span className="font-sans text-small font-semibold uppercase tracking-eyebrow text-navy">
-            {t('notFound.code')}
-          </span>
-          <h1 className="font-display text-h2 tracking-display text-navy-deep md:text-display-2">
-            {t('notFound.heading')}
-          </h1>
-          <p className="max-w-[54ch] text-lead text-ink-80">{t('notFound.body')}</p>
-          <div className="mt-2 flex w-full flex-col gap-3 xs:w-auto xs:flex-row">
-            {links.map((link, i) => (
-              <Link
-                key={link.href}
-                href={localeHref('en', link.href)}
-                className={buttonVariants({ variant: i === 0 ? 'primary' : 'ghost', size: 'md' })}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </section>
+    <StateScene
+      artSrc="/art/state-not-found.webp"
+      artWidth={1600}
+      artHeight={893}
+      artClassName="max-w-[600px]"
+      eyebrow={t('notFound.code')}
+      title={t('notFound.heading')}
+      line={t('notFound.body')}
+      actions={links.map((link, i) => ({
+        label: link.label,
+        href: localeHref('en', link.href),
+        variant: i === 0 ? 'primary' : 'ghost',
+      }))}
+    />
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useToast } from '@/components/ui/toast';
+import { EmptyState } from '@/components/art/empty-state';
 import { updateBookingStatusAction, assignCoachAction } from '@/lib/actions/bookings';
 import { useT } from '@/i18n/client';
 import { formatDateTime } from '@/lib/format';
@@ -124,6 +125,20 @@ export function LiveBookingsList({
   };
 
   const statuses = ['ALL', 'PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
+
+  // No bookings at all → the waiting moment (distinct from a filter that simply
+  // matches nothing). The search/filter chrome would be meaningless here.
+  if (bookings.length === 0) {
+    return (
+      <EmptyState
+        artSrc="/art/state-waiting.webp"
+        artWidth={1200}
+        artHeight={1607}
+        title={t('bookings.empty')}
+        hint={t('bookings.emptyHint')}
+      />
+    );
+  }
 
   return (
     <div className="space-y-6">

@@ -1,4 +1,5 @@
 import { PageHeader } from '@/components/dashboard/page-header';
+import { EmptyState } from '@/components/art/empty-state';
 import { getContactMessages, markContactMessageHandledAction } from '@/lib/actions/contact';
 import { getI18n } from '@/i18n/server';
 import { formatDateTime } from '@/lib/format';
@@ -18,9 +19,12 @@ export default async function AdminMessagesPage() {
       />
 
       {messages.length === 0 ? (
-        <p className="rounded-2xl border border-ink-10 bg-cream-card p-8 text-center text-body text-ink-60">
-          {t('messages.empty')}
-        </p>
+        <EmptyState
+          artSrc="/art/state-quiet.webp"
+          artWidth={1200}
+          artHeight={670}
+          title={t('messages.empty')}
+        />
       ) : (
         <ul className="space-y-4">
           {messages.map((m) => (
