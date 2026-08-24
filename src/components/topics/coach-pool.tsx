@@ -1,4 +1,6 @@
-import { poolLine } from '@/data/topics';
+import { poolLine, topicsPageAr } from '@/data/topics';
+import type { Locale } from '@/i18n/config';
+import { pa } from '@/lib/i18n/pick-ar';
 
 // Five decorative circles. NEUTRAL marks only — a generic person glyph, never
 // initials, so nothing implies a specific real coach. Purely decorative.
@@ -13,7 +15,7 @@ function CoachMark() {
   );
 }
 
-export function CoachPool() {
+export function CoachPool({ locale = 'en' }: { locale?: Locale }) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div aria-hidden="true" className="flex items-center">
@@ -31,7 +33,7 @@ export function CoachPool() {
           </span>
         ))}
       </div>
-      <p className="text-small text-ink-70">{poolLine}</p>
+      <p className="text-small text-ink-70">{pa(locale, topicsPageAr.poolLine, poolLine)}</p>
     </div>
   );
 }

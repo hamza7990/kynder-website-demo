@@ -189,5 +189,29 @@ export const trustMarkers = [
   "Matched to your topic and level",
 ] as const;
 
+/**
+ * Arabic for the /topics page chrome (A3 DRAFT — awaiting owner approval).
+ * The heading + intro match the home topics preview for consistency. Cluster
+ * labels are owner-pending copy (see docs/PENDING.md §4) — translated, still draft.
+ * Terminology per docs/GLOSSARY-AR.md (accredited = معتمَد, confidential = سرّية).
+ */
+export const topicsPageAr = {
+  heading: "موضوعات التدريب",
+  intro: "يختار الزوّار موضوعًا، لا وجهًا — ونحن نطابقهم مع المدرِّب المناسب.",
+  poolLine: "مجموعة متنامية من المدرِّبين المعتمَدين",
+  moreLine: "…وغير ذلك. إن لم يكن موضوعك مدرجًا، فأخبِرنا — وسنطابقك على أيّ حال.",
+  clusterLabels: {
+    conversations: "المحادثات والتواصل",
+    "team-trust": "الفريق والثقة والتغيير",
+    self: "الذات والثقة والحدود",
+    growth: "النموّ المهنيّ والحضور",
+  } as Record<Cluster, string>,
+  trustMarkers: [
+    "مدرِّبون معتمَدون",
+    "سرّية تامّة، دائمًا",
+    "مطابَقة حسب موضوعك ومستواك",
+  ] as const,
+};
+
 /** Reconstructs the brief's original single-line form, for the verbatim snapshot test. */
 export const topicLine = (t: Topic): string => `${t.title} — ${t.blurb}`;

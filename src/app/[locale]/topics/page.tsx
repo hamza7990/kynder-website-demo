@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/ui';
 import { Reveal, staggerDelay } from '@/lib/motion';
-import { clusters, heading, intro, moreLine, trustMarkers } from '@/data/topics';
+import { clusters, heading, intro, moreLine, trustMarkers, topicsPageAr } from '@/data/topics';
 import { CoachPool } from '@/components/topics/coach-pool';
 import { TopicCard } from '@/components/topics/topic-card';
 import { ServiceJsonLd } from '@/components/seo/service-json-ld';
 import { buildPageMetadata, pageSeo } from '@/data/seo';
 import { isLocale } from '@/i18n/config';
+import { pa } from '@/lib/i18n/pick-ar';
 import { getTopicsContent } from '@/lib/content';
 
 export async function generateMetadata({
@@ -15,7 +16,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return buildPageMetadata(pageSeo.topics, heading, isLocale(locale) ? locale : 'en');
+  const loc = isLocale(locale) ? locale : 'en';
+  return buildPageMetadata(pageSeo.topics, pa(loc, topicsPageAr.heading, heading), loc);
 }
 
 // Rendered per request so admin edits to topics appear immediately.
@@ -35,10 +37,10 @@ export default async function TopicsPage({
       <Container>
         <div className="flex flex-col items-center gap-6 text-center">
           <h1 className="max-w-[18ch] text-balance font-display text-h2 tracking-display text-navy-deep md:text-display-2">
-            {heading}
+            {pa(locale, topicsPageAr.heading, heading)}
           </h1>
-          <p className="max-w-[54ch] text-lead text-ink-80">{intro}</p>
-          <CoachPool />
+          <p className="max-w-[54ch] text-lead text-ink-80">{pa(locale, topicsPageAr.intro, intro)}</p>
+          <CoachPool locale={locale} />
         </div>
 
         {/* Grouped by cluster, one grid per group, so labels never separate from
@@ -50,7 +52,7 @@ export default async function TopicsPage({
             return (
               <div key={cluster.id}>
                 <h2 className="mb-6 font-sans text-small font-semibold uppercase tracking-eyebrow text-navy">
-                  {cluster.label}
+                  {pa(locale, topicsPageAr.clusterLabels[cluster.id], cluster.label)}
                 </h2>
                 <ul className="grid grid-cols-1 gap-6 min-[640px]:grid-cols-2 md:grid-cols-3">
                   {items.map((topic, i) => (
@@ -67,9 +69,9 @@ export default async function TopicsPage({
         </div>
 
         <div className="mt-16 flex flex-col items-center gap-8 border-t border-ink-10 pt-12 text-center">
-          <p className="max-w-[54ch] text-lead text-ink-80">{moreLine}</p>
+          <p className="max-w-[54ch] text-lead text-ink-80">{pa(locale, topicsPageAr.moreLine, moreLine)}</p>
           <ul className="flex flex-wrap justify-center gap-3">
-            {trustMarkers.map((marker) => (
+            {(locale === 'ar' ? topicsPageAr.trustMarkers : trustMarkers).map((marker) => (
               <li key={marker}>
                 <span className="inline-flex items-center rounded-full border border-ink-10 bg-cream-card px-4 py-2 text-small font-medium text-navy-deep">
                   {marker}
