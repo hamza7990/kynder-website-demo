@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { buttonVariants } from '@/components/ui';
-import { book } from '@/data/book';
+import { book, bookAr } from '@/data/book';
 import { site } from '@/data/site';
 import { topics } from '@/data/topics';
 import type { Locale } from '@/i18n/config';
 import { localeFromPathname, localeHref } from '@/lib/i18n/locale-path';
+import { pa } from '@/lib/i18n/pick-ar';
 import { usePublicT } from '@/i18n/public/client';
 import { SchedulerEmbed } from './scheduler-embed';
 import { DirectBookingForm } from './direct-booking-form';
@@ -17,10 +18,10 @@ const isPending = (value: string) => value.startsWith('[PENDING');
 function NoTopic({ locale }: { locale: Locale }) {
   return (
     <div className="mx-auto flex max-w-[46rem] flex-col items-center gap-6 rounded-lg border border-ink-10 bg-cream-card p-10 text-center">
-      <h2 className="font-display text-h3 text-navy-deep">{book.noTopic.title}</h2>
-      <p className="max-w-[46ch] text-body text-ink-70">{book.noTopic.body}</p>
+      <h2 className="font-display text-h3 text-navy-deep">{pa(locale, bookAr.noTopic.title, book.noTopic.title)}</h2>
+      <p className="max-w-[46ch] text-body text-ink-70">{pa(locale, bookAr.noTopic.body, book.noTopic.body)}</p>
       <Link href={localeHref(locale, '/topics')} className={buttonVariants({ variant: 'primary', size: 'md' })}>
-        {book.noTopic.cta}
+        {pa(locale, bookAr.noTopic.cta, book.noTopic.cta)}
       </Link>
     </div>
   );
@@ -48,8 +49,8 @@ export function BookContent() {
           <span className="font-sans text-small font-semibold uppercase tracking-eyebrow text-navy">
             {t('booking.selectedTopicLabel')}
           </span>
-          <h2 className="font-display text-h3 text-navy-deep">{topic.title}</h2>
-          <p className="text-body text-ink-70">{topic.blurb}</p>
+          <h2 className="font-display text-h3 text-navy-deep">{pa(locale, topic.titleAr, topic.title)}</h2>
+          <p className="text-body text-ink-70">{pa(locale, topic.blurbAr, topic.blurb)}</p>
           <Link
             href={localeHref(locale, '/topics')}
             className="focus-ring rounded-sm text-small font-semibold text-navy-deep underline transition-colors duration-fast ease-out hover:text-terracotta"
@@ -59,10 +60,10 @@ export function BookContent() {
         </div>
 
         <dl className="flex flex-col gap-5 border-t border-ink-10 pt-6">
-          {book.details.map((detail) => (
+          {book.details.map((detail, i) => (
             <div key={detail.label} className="flex flex-col gap-1">
-              <dt className="font-sans text-small font-semibold text-navy-deep">{detail.label}</dt>
-              <dd className="text-body text-ink-70">{detail.value}</dd>
+              <dt className="font-sans text-small font-semibold text-navy-deep">{pa(locale, bookAr.details[i]?.label, detail.label)}</dt>
+              <dd className="text-body text-ink-70">{pa(locale, bookAr.details[i]?.value, detail.value)}</dd>
             </div>
           ))}
         </dl>

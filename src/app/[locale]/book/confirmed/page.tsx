@@ -1,13 +1,22 @@
 import type { Metadata } from 'next';
 import { StateScene } from '@/components/art/state-scene';
-import { book } from '@/data/book';
+import { book, bookAr } from '@/data/book';
 import { isLocale } from '@/i18n/config';
+import { pa } from '@/lib/i18n/pick-ar';
 import { localeHref } from '@/lib/i18n/locale-path';
 
-export const metadata: Metadata = {
-  title: book.confirmed.heading,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const loc = isLocale(locale) ? locale : 'en';
+  return {
+    title: pa(loc, bookAr.confirmed.heading, book.confirmed.heading),
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * The booking-confirmed arrival — the emotional peak of the site. Rebuilt as a
@@ -30,10 +39,10 @@ export default async function BookingConfirmedPage({
       artHeight={1195}
       artClassName="max-w-[460px]"
       arrival
-      title={book.confirmed.heading}
-      line={book.confirmed.body}
+      title={pa(locale, bookAr.confirmed.heading, book.confirmed.heading)}
+      line={pa(locale, bookAr.confirmed.body, book.confirmed.body)}
       actions={[
-        { label: book.confirmed.cta, href: localeHref(locale, '/questions'), variant: 'primary' },
+        { label: pa(locale, bookAr.confirmed.cta, book.confirmed.cta), href: localeHref(locale, '/questions'), variant: 'primary' },
       ]}
     />
   );
