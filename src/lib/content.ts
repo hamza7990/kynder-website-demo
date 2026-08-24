@@ -75,31 +75,55 @@ export const getSiteContent = cache(async (): Promise<SiteContent> => {
 });
 
 // ─── Home page previews ─────────────────────────────────────────────────────
-export const getHomeContent = cache(async () => {
+// Locale-aware: under `ar`, static Arabic drafts (`*Ar` in src/data/home.ts) are
+// preferred over the DB/English value via `pa` — the SiteSetting store holds no
+// Arabic, so the Arabic draft is the right choice on /ar. English is unchanged.
+export const getHomeContent = cache(async (locale: Locale = 'en') => {
   const s = await getSettings();
   return {
     hero: {
       ...staticHero,
-      eyebrow: pick(s, 'hero_eyebrow', staticHero.eyebrow),
-      headline: pick(s, 'hero_headline', staticHero.headline),
-      lead: pick(s, 'hero_lead', staticHero.lead),
+      eyebrow: pa(locale, staticHero.eyebrowAr, pick(s, 'hero_eyebrow', staticHero.eyebrow)),
+      headline: pa(locale, staticHero.headlineAr, pick(s, 'hero_headline', staticHero.headline)),
+      headlineEmphasis: pa(locale, staticHero.headlineEmphasisAr, staticHero.headlineEmphasis),
+      lead: pa(locale, staticHero.leadAr, pick(s, 'hero_lead', staticHero.lead)),
+      primaryCta: { ...staticHero.primaryCta, label: pa(locale, staticHero.primaryCta.labelAr, staticHero.primaryCta.label) },
+      secondaryCta: { ...staticHero.secondaryCta, label: pa(locale, staticHero.secondaryCta.labelAr, staticHero.secondaryCta.label) },
     },
     positioning: {
-      statement: pick(s, 'positioning_statement', staticPositioning.statement),
+      statement: pa(locale, staticPositioning.statementAr, pick(s, 'positioning_statement', staticPositioning.statement)),
     },
     proofPoints: [
-      { value: pick(s, 'stat_1_val', staticProofPoints[0].value), label: staticProofPoints[0].label },
-      { value: pick(s, 'stat_2_val', staticProofPoints[1].value), label: staticProofPoints[1].label },
-      { value: pick(s, 'stat_3_val', staticProofPoints[2].value), label: staticProofPoints[2].label },
+      { value: pick(s, 'stat_1_val', staticProofPoints[0].value), label: pa(locale, staticProofPoints[0].labelAr, staticProofPoints[0].label) },
+      { value: pick(s, 'stat_2_val', staticProofPoints[1].value), label: pa(locale, staticProofPoints[1].labelAr, staticProofPoints[1].label) },
+      { value: pick(s, 'stat_3_val', staticProofPoints[2].value), label: pa(locale, staticProofPoints[2].labelAr, staticProofPoints[2].label) },
     ],
-    questionsPreview: staticQuestionsPreview,
-    topicsPreview: staticTopicsPreview,
+    questionsPreview: {
+      ...staticQuestionsPreview,
+      heading: pa(locale, staticQuestionsPreview.headingAr, staticQuestionsPreview.heading),
+      lead: pa(locale, staticQuestionsPreview.leadAr, staticQuestionsPreview.lead),
+      linkLabel: pa(locale, staticQuestionsPreview.linkLabelAr, staticQuestionsPreview.linkLabel),
+    },
+    topicsPreview: {
+      ...staticTopicsPreview,
+      heading: pa(locale, staticTopicsPreview.headingAr, staticTopicsPreview.heading),
+      lead: pa(locale, staticTopicsPreview.leadAr, staticTopicsPreview.lead),
+      linkLabel: pa(locale, staticTopicsPreview.linkLabelAr, staticTopicsPreview.linkLabel),
+    },
     aboutTeaser: {
       ...staticAboutTeaser,
-      heading: pick(s, 'about_heading', staticAboutTeaser.heading),
+      heading: pa(locale, staticAboutTeaser.headingAr, pick(s, 'about_heading', staticAboutTeaser.heading)),
+      researchLine: pa(locale, staticAboutTeaser.researchLineAr, staticAboutTeaser.researchLine),
+      body: pa(locale, staticAboutTeaser.bodyAr, staticAboutTeaser.body),
+      linkLabel: pa(locale, staticAboutTeaser.linkLabelAr, staticAboutTeaser.linkLabel),
       portrait: pick(s, 'about_portrait', staticAboutTeaser.portrait),
     },
-    ctaBand: staticCtaBand,
+    ctaBand: {
+      ...staticCtaBand,
+      heading: pa(locale, staticCtaBand.headingAr, staticCtaBand.heading),
+      body: pa(locale, staticCtaBand.bodyAr, staticCtaBand.body),
+      cta: { ...staticCtaBand.cta, label: pa(locale, staticCtaBand.cta.labelAr, staticCtaBand.cta.label) },
+    },
   };
 });
 

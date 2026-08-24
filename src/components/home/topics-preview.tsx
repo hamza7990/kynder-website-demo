@@ -10,13 +10,15 @@ import { Section } from './section';
 // Six topic cards, each routing to /book pre-filled with that topic's slug.
 // No coach names, photos or bios — visitors choose a topic, not a face. Topics
 // come from the DB (falling back to topics.ts) so admin edits appear here too.
+type TopicsPreviewContent = { heading: string; lead: string; count: number; linkLabel: string; href: string };
+
 export function TopicsPreview({
   topics = staticTopics,
   topicsPreview = staticTopicsPreview,
   locale = 'en',
 }: {
   topics?: Topic[];
-  topicsPreview?: typeof staticTopicsPreview;
+  topicsPreview?: TopicsPreviewContent;
   locale?: Locale;
 }) {
   const preview = topics.slice(0, topicsPreview.count);

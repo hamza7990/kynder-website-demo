@@ -23,9 +23,16 @@ export const hero = {
   /** Eyebrow line above the headline — drawn from the brand's own tagline. */
   eyebrow: "Human-led leadership coaching",
   /** Brief Part 3, Phase 1 Home — the required call to action, exact label. */
-  primaryCta: { label: "Talk to Shereen", href: "/book" },
+  primaryCta: { label: "Talk to Shereen", labelAr: "تحدَّث إلى شيرين", href: "/book" },
   /** Secondary path into the Leadership Questions page (Brief Part 3 / Part 4). */
-  secondaryCta: { label: "Explore the 10 Questions", href: "/questions" },
+  secondaryCta: { label: "Explore the 10 Questions", labelAr: "استكشف الأسئلة العشرة", href: "/questions" },
+  // Arabic (A3) — DRAFT awaiting owner approval. `headlineEmphasisAr` is a
+  // substring of `headlineAr` so the italic split still lands on «الوعي بالذات».
+  headlineAr: "القيادة تبدأ بالوعي بالذات.",
+  headlineEmphasisAr: "الوعي بالذات",
+  leadAr:
+    "KYNDER علامة لتطوير القيادة مبنيّة على فكرة بسيطة: القيادة اللطيفة قيادة قوية. تقدّم تدريبًا حقيقيًّا بقيادة إنسان مع د. شيرين ويليامز، يستند إلى أبحاث دكتوراه أصيلة في ما يجعل القادة فاعلين عبر الثقافات.",
+  eyebrowAr: "تدريب قيادي بقيادة إنسان",
 } as const;
 
 /**
@@ -34,6 +41,8 @@ export const hero = {
  */
 export const positioning = {
   statement: "Sometimes people don't need more information — they need a safe space to think.",
+  // Arabic (A3) — DRAFT awaiting owner approval.
+  statementAr: "أحيانًا لا يحتاج الناس إلى مزيدٍ من المعلومات — بل إلى مساحةٍ آمنة للتفكير.",
 } as const;
 
 /**
@@ -44,9 +53,9 @@ export const positioning = {
  * Distinction". 25+ years of experience and doctoral research across 17+ countries.
  */
 export const proofPoints = [
-  { value: "DProf", label: "Professional Doctorate with Distinction" },
-  { value: "25+", label: "years of experience" },
-  { value: "17+", label: "countries of doctoral research" },
+  { value: "DProf", label: "Professional Doctorate with Distinction", labelAr: "دكتوراه مهنيّة بامتياز" },
+  { value: "25+", label: "years of experience", labelAr: "عامًا من الخبرة" },
+  { value: "17+", label: "countries of doctoral research", labelAr: "دولة شملتها أبحاث الدكتوراه" },
 ] as const;
 
 export const questionsPreview = {
@@ -58,6 +67,10 @@ export const questionsPreview = {
   count: 3,
   linkLabel: "See all 10 questions",
   href: "/questions",
+  // Arabic (A3) — DRAFT awaiting owner approval.
+  headingAr: "أسئلة القيادة العشرة",
+  leadAr: "أسئلة صادقة تساعد القادة على التفكير والتأمّل والفعل — مع خمس خطوات عمليّة لكلٍّ منها.",
+  linkLabelAr: "اطّلع على الأسئلة العشرة كاملة",
 } as const;
 
 export const topicsPreview = {
@@ -72,6 +85,10 @@ export const topicsPreview = {
   count: 6,
   linkLabel: "See all coaching topics",
   href: "/topics",
+  // Arabic (A3) — DRAFT awaiting owner approval.
+  headingAr: "موضوعات التدريب",
+  leadAr: "يختار الزوّار موضوعًا، لا وجهًا — ونحن نطابقهم مع المدرِّب المناسب.",
+  linkLabelAr: "اطّلع على جميع موضوعات التدريب",
 } as const;
 
 export const aboutTeaser = {
@@ -84,12 +101,23 @@ export const aboutTeaser = {
   portrait: "/shereen-williams.jpg",
   linkLabel: "About Dr Shereen Williams",
   href: "/about",
+  // Arabic (A3) — DRAFT awaiting owner approval. Proper nouns (KYNDER, ICF, the
+  // book title, the institute name) stay in their original script.
+  headingAr: "تعرَّف على د. شيرين ويليامز",
+  researchLineAr: "مبنيّ على أبحاث دكتوراه في أكثر من 17 دولة.",
+  bodyAr:
+    "مدرِّبة معتمَدة من ICF، ومؤلِّفة كتاب The Currency of Kindness، والمديرة التنفيذيّة لمعهد Global Kindness Institute. تجلب شيرين إلى كل جلسة أكثر من 25 عامًا من الخبرة في القيادة والتحوّل.",
+  linkLabelAr: "المزيد عن د. شيرين ويليامز",
 } as const;
 
 export const ctaBand = {
   heading: "Talk it through.",
   body: "You don't need to have everything figured out before you book. Whether you're navigating a career decision, preparing for a difficult conversation or simply need a confidential space to think — book time with Shereen.",
-  cta: { label: "Talk to Shereen", href: "/book" },
+  cta: { label: "Talk to Shereen", labelAr: "تحدَّث إلى شيرين", href: "/book" },
+  // Arabic (A3) — DRAFT awaiting owner approval.
+  headingAr: "لنتحدّث في الأمر.",
+  bodyAr:
+    "لا حاجة أن تكون قد رتّبت كل شيء قبل أن تحجز. سواء كنت تواجه قرارًا مهنيًّا، أو تستعدّ لحديثٍ صعب، أو تحتاج ببساطة إلى مساحةٍ سرّية للتفكير — احجز وقتًا مع شيرين.",
 } as const;
 
 /**

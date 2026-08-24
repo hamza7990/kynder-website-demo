@@ -34,7 +34,7 @@ export default async function HomePage({
   const resolved = params ? await params : { locale: 'en' };
   const locale = isLocale(resolved.locale) ? resolved.locale : 'en';
   const [home, questions, topics] = await Promise.all([
-    getHomeContent(),
+    getHomeContent(locale),
     getQuestionsContent(locale),
     getTopicsContent(locale),
   ]);
@@ -47,7 +47,7 @@ export default async function HomePage({
       <QuestionsPreview questions={questions} questionsPreview={home.questionsPreview} locale={locale} />
       <TopicsPreview topics={topics} topicsPreview={home.topicsPreview} locale={locale} />
       <AboutTeaser aboutTeaser={home.aboutTeaser} proofPoints={home.proofPoints} locale={locale} />
-      <CtaBand locale={locale} />
+      <CtaBand ctaBand={home.ctaBand} locale={locale} />
     </>
   );
 }

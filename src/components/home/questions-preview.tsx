@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Badge, buttonVariants, Card, Container, SectionHeader } from '@/components/ui';
 import { Reveal, staggerDelay } from '@/lib/motion';
 import { questionsPreview as staticQuestionsPreview } from '@/data/home';
-import { questions as staticQuestions, type Question } from '@/data/questions';
+import { questions as staticQuestions, pillarLabel, type Question } from '@/data/questions';
 import type { Locale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
 import { Section } from './section';
@@ -10,13 +10,15 @@ import { Section } from './section';
 // Closed-state previews only — the first `count` questions, each deep-linking to
 // its anchor on /questions. Not expandable here. Questions come from the DB
 // (falling back to questions.ts) so admin edits appear here too.
+type QuestionsPreviewContent = { heading: string; lead: string; count: number; linkLabel: string; href: string };
+
 export function QuestionsPreview({
   questions = staticQuestions,
   questionsPreview = staticQuestionsPreview,
   locale = 'en',
 }: {
   questions?: Question[];
-  questionsPreview?: typeof staticQuestionsPreview;
+  questionsPreview?: QuestionsPreviewContent;
   locale?: Locale;
 }) {
   const preview = questions.slice(0, questionsPreview.count);
@@ -47,7 +49,7 @@ export function QuestionsPreview({
                   >
                     <div className="flex items-center justify-between gap-4">
                       <span className="font-display text-h3 text-navy-deep">{q.no}</span>
-                      <Badge variant="terracotta">{q.pillar}</Badge>
+                      <Badge variant="terracotta">{pillarLabel(locale, q.pillar)}</Badge>
                     </div>
                     <p className="mt-4 text-lead text-navy-deep">{q.question}</p>
                   </Card>
