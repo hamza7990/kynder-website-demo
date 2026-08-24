@@ -2,38 +2,34 @@ import { poolLine, topicsPageAr } from '@/data/topics';
 import type { Locale } from '@/i18n/config';
 import { pa } from '@/lib/i18n/pick-ar';
 
-// Five decorative circles. NEUTRAL marks only — a generic person glyph, never
-// initials, so nothing implies a specific real coach. Purely decorative.
-const CIRCLES = [0, 1, 2, 3, 4];
-
-function CoachMark() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-navy">
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 20.5a8 8 0 0 1 16 0Z" />
-    </svg>
-  );
-}
+// Temporary placeholder photos for the coach pool, as requested by the client.
+const COACH_FACES = [
+  'https://randomuser.me/api/portraits/women/44.jpg',
+  'https://randomuser.me/api/portraits/men/32.jpg',
+  'https://randomuser.me/api/portraits/women/68.jpg',
+  'https://randomuser.me/api/portraits/men/46.jpg',
+  'https://randomuser.me/api/portraits/women/8.jpg',
+];
 
 export function CoachPool({ locale = 'en' }: { locale?: Locale }) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div aria-hidden="true" className="flex items-center">
-        {CIRCLES.map((i) => (
+        {COACH_FACES.map((src, i) => (
           <span
             key={i}
             style={{
               animationDelay: `${i * 700}ms`,
               marginLeft: i === 0 ? undefined : '-0.75rem',
-              zIndex: CIRCLES.length - i,
+              zIndex: COACH_FACES.length - i,
             }}
-            className="animate-float inline-flex h-14 w-14 items-center justify-center rounded-full border border-ink-10 bg-cream-card"
+            className="animate-float inline-flex h-14 w-14 overflow-hidden rounded-full border-2 border-cream bg-cream-card shadow-1"
           >
-            <CoachMark />
+            <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
           </span>
         ))}
       </div>
-      <p className="text-small text-ink-70">{pa(locale, topicsPageAr.poolLine, poolLine)}</p>
+      <p className="text-small font-medium text-ink-70">{pa(locale, topicsPageAr.poolLine, poolLine)}</p>
     </div>
   );
 }
