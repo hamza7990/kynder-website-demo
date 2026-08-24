@@ -3,6 +3,7 @@ import { TrackLink } from '@/components/analytics/track-link';
 import { buttonVariants, Container } from '@/components/ui';
 import { Reveal } from '@/lib/motion';
 import { about as staticAbout, aboutAr } from '@/data/about';
+import { book, bookAr } from '@/data/book';
 import { site } from '@/data/site';
 import { buildPageMetadata, pageSeo } from '@/data/seo';
 import type { Locale } from '@/i18n/config';
@@ -35,15 +36,21 @@ function FounderCard({ founder, locale = 'en' }: { founder: FounderProfile; loca
     // paint, never wait on the scroll observer (which could leave them blank).
     <Reveal immediate className="w-full max-w-[26rem]">
       <article className="flex h-full flex-col gap-5">
-        <div className="w-full">
+        <div className="relative w-full">
           {isRenderable(founder.portrait) ? (
-            <img
-              src={founder.portrait}
-              alt={founder.name}
-              className="aspect-[4/5] w-full rounded-lg object-cover object-top shadow-2"
-            />
+            <>
+              {/* Warm organic shape behind the portrait */}
+              <div aria-hidden="true" className="absolute -inset-6 z-0 rounded-full bg-terracotta/10 blur-3xl" />
+              <div className="relative z-10">
+                <img
+                  src={founder.portrait}
+                  alt={founder.name}
+                  className="aspect-[4/5] w-full rounded-2xl object-cover object-top shadow-2"
+                />
+              </div>
+            </>
           ) : (
-            <div className="flex aspect-[4/5] w-full items-center justify-center rounded-lg border border-ink-20 bg-cream-card p-8 text-center">
+            <div className="relative z-10 flex aspect-[4/5] w-full items-center justify-center rounded-2xl border border-ink-20 bg-cream-card p-8 text-center shadow-1">
               <span className="text-small text-ink-70">{founder.portrait ?? pa(locale, aboutAr.pendingPortrait, '[PENDING: portrait]')}</span>
             </div>
           )}
@@ -134,7 +141,7 @@ export default async function AboutPage({
               href={localeHref(locale, '/book')}
               className={buttonVariants({ variant: 'primary', size: 'md' })}
             >
-              {pa(locale, aboutAr.ctaLabel, 'Book a session')}
+              {pa(locale, bookAr.heading, book.heading)}
             </TrackLink>
           </Reveal>
         </div>

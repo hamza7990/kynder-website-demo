@@ -51,7 +51,7 @@ export function Reveal({
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn(
         'motion-safe:transition-[transform,opacity] motion-safe:duration-slow motion-safe:ease-out',
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
         // Reduced motion → straight to final state, no transition.
         'motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none',
         className,

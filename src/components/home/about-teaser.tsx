@@ -33,19 +33,24 @@ export function AboutTeaser({
           {/* Portrait: renders a real image when the path is set, or falls
               back to the PENDING placeholder frame if still unresolved. */}
           <Reveal>
-            <div className="mx-auto w-full max-w-[22rem]">
-              {aboutTeaser.portrait.startsWith('/') ? (
-                <img
-                  src={aboutTeaser.portrait}
-                  alt="Dr Shereen Williams"
-                  className="aspect-[4/5] w-full rounded-lg object-cover object-top shadow-2"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="flex aspect-[4/5] items-center justify-center rounded-lg border border-ink-20 bg-cream-card p-8 text-center">
-                  <span className="text-small text-ink-70">{aboutTeaser.portrait}</span>
-                </div>
-              )}
+            <div className="relative mx-auto w-full max-w-[22rem]">
+              {/* Warm organic shape behind the portrait to ground it softly */}
+              <div aria-hidden="true" className="absolute -inset-6 z-0 rounded-full bg-terracotta/10 blur-3xl" />
+              
+              <div className="relative z-10">
+                {aboutTeaser.portrait.startsWith('/') ? (
+                  <img
+                    src={aboutTeaser.portrait}
+                    alt="Dr Shereen Williams"
+                    className="aspect-[4/5] w-full rounded-2xl object-cover object-top shadow-2"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="flex aspect-[4/5] items-center justify-center rounded-2xl border border-ink-20 bg-cream-card p-8 text-center shadow-1">
+                    <span className="text-small text-ink-70">{aboutTeaser.portrait}</span>
+                  </div>
+                )}
+              </div>
             </div>
           </Reveal>
 

@@ -1,7 +1,7 @@
 import { cn } from '@/lib/cn';
 
 type Space = 'sm' | 'md' | 'lg';
-type Surface = 'cream' | 'card' | 'navy';
+type Surface = 'cream' | 'card' | 'navy' | 'white' | 'tinted';
 
 // Section vertical rhythm is intentionally varied (96 / 120 / 160), never one
 // uniform value — see each home section for the choice it makes.
@@ -17,6 +17,8 @@ const SURFACE: Record<Surface, string> = {
   cream: '',
   card: 'bg-cream-card',
   navy: 'bg-navy-deep',
+  white: 'bg-white',
+  tinted: 'bg-ink-10/30', // Very subtle warm grey tint to break up the cream.
 };
 
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {

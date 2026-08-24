@@ -14,7 +14,7 @@ export function PositioningSection({
   positioning?: { statement: string };
 }) {
   return (
-    <Section space="sm">
+    <Section space="sm" surface="tinted">
       <Container>
         <Reveal>
           <p className="mx-auto max-w-[46ch] text-balance text-center font-display text-h3 text-navy-deep">

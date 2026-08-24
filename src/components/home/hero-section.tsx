@@ -41,6 +41,9 @@ export function HeroSection({ hero = staticHero, locale = 'en' }: { hero?: HeroC
   return (
     // 160 padding: a grand, unhurried opening — the tallest rhythm on the page.
     <Section space="lg" className="overflow-hidden">
+      {/* Subtle atmospheric glow to give depth to the hero */}
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[600px] w-[800px] -translate-x-1/2 rounded-full bg-gold/10 blur-[100px]" />
+      
       <Ripples />
       <Container className="relative">
         <Reveal

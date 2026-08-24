@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { buttonVariants, Card, Container, SectionHeader } from '@/components/ui';
+import { buttonVariants, Container, SectionHeader } from '@/components/ui';
 import { Reveal, staggerDelay } from '@/lib/motion';
 import { topicsPreview as staticTopicsPreview } from '@/data/home';
 import { topics as staticTopics, type Topic } from '@/data/topics';
+import { TopicCard } from '@/components/topics/topic-card';
 import type { Locale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
 import { Section } from './section';
@@ -25,7 +26,7 @@ export function TopicsPreview({
   return (
     // 120 padding; cream-card surface — a deliberate shift that groups the six
     // topic cards into one "browse" zone, set apart from the narrative sections.
-    <Section space="md" surface="card">
+    <Section space="md" surface="white">
       <Container>
         <Reveal>
           <SectionHeader as="h2" title={topicsPreview.heading} lead={topicsPreview.lead} />
@@ -35,20 +36,7 @@ export function TopicsPreview({
           {preview.map((t, i) => (
             <li key={t.slug}>
               <Reveal delay={staggerDelay(i)} className="h-full">
-                <Link
-                  href={localeHref(locale, `/book?topic=${t.slug}`)}
-                  className="focus-ring block h-full rounded-lg"
-                >
-                  <Card
-                    surface="cream"
-                    bordered
-                    elevation={0}
-                    className="h-full transition-[transform,border-color] duration-fast ease-out hover:border-terracotta motion-safe:hover:-translate-y-0.5"
-                  >
-                    <h3 className="font-display text-h4 text-navy-deep">{t.title}</h3>
-                    <p className="mt-2 text-body text-ink-70">{t.blurb}</p>
-                  </Card>
-                </Link>
+                <TopicCard topic={t} locale={locale} />
               </Reveal>
             </li>
           ))}

@@ -12,7 +12,7 @@
  *  - Nothing delays the readability of text.
  *  - Everything collapses to its final state under prefers-reduced-motion.
  */
-export const REVEAL_DISTANCE = 16; // px — hard cap on movement
+export const REVEAL_DISTANCE = 8; // px — hard cap on movement
 export const REVEAL_THRESHOLD = 0.15; // IntersectionObserver threshold
 export const STAGGER_STEP = 70; // ms between staggered items (60–80 range)
 export const MAX_STAGGER = 6; // never stagger more than 6 items in a group

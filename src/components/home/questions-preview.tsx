@@ -45,7 +45,7 @@ export function QuestionsPreview({
                     surface="cream"
                     bordered
                     elevation={0}
-                    className="h-full transition-[transform,border-color] duration-fast ease-out hover:border-terracotta motion-safe:hover:-translate-y-0.5"
+                    className="h-full transition-[transform,border-color,box-shadow,background-color] duration-base ease-out hover:border-terracotta/20 hover:shadow-1 hover:bg-white motion-safe:hover:-translate-y-0.5"
                   >
                     <div className="flex items-center justify-between gap-4">
                       <span className="font-display text-h3 text-navy-deep">{q.no}</span>

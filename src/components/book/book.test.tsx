@@ -18,9 +18,9 @@ afterEach(() => {
 });
 
 describe('book page', () => {
-  it('mounts the direct booking form (scheduler env unset), not a calendar iframe', () => {
+  it('mounts the direct booking form (scheduler env unset), not a calendar iframe', async () => {
     mockSearch = `topic=${topics[0]!.slug}`;
-    render(<BookPage />);
+    render(await BookPage());
     // With no external scheduler configured, /book shows the built-in booking
     // form that saves to the database — never an embedded third-party calendar.
     expect(screen.getByRole('heading', { name: /request a 1-on-1 session/i })).toBeInTheDocument();
@@ -28,23 +28,23 @@ describe('book page', () => {
     expect(document.querySelector('iframe')).toBeNull();
   });
 
-  it('has no "Confirm Booking" control and no href="#"', () => {
+  it('has no "Confirm Booking" control and no href="#"', async () => {
     mockSearch = `topic=${topics[0]!.slug}`;
-    const { container } = render(<BookPage />);
+    const { container } = render(await BookPage());
     expect(container.textContent).not.toContain('Confirm Booking');
     expect(container.querySelector('a[href="#"]')).toBeNull();
   });
 
-  it('shows a clear choose-a-topic state for an invalid topic', () => {
+  it('shows a clear choose-a-topic state for an invalid topic', async () => {
     mockSearch = 'topic=not-a-real-topic';
-    render(<BookPage />);
+    render(await BookPage());
     expect(screen.getByText(book.noTopic.title)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: book.noTopic.cta })).toHaveAttribute('href', '/en/topics');
   });
 
-  it('shows a clear choose-a-topic state when ?topic= is missing', () => {
+  it('shows a clear choose-a-topic state when ?topic= is missing', async () => {
     mockSearch = '';
-    render(<BookPage />);
+    render(await BookPage());
     expect(screen.getByText(book.noTopic.title)).toBeInTheDocument();
   });
 });

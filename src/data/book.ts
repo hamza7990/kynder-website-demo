@@ -34,3 +34,25 @@ export const book = {
     cta: "Explore the 10 Questions",
   },
 } as const;
+
+/** Arabic for the /book page (A3 DRAFT — awaiting owner approval). `details` is
+ * index-aligned with `book.details`. Terminology per docs/GLOSSARY-AR.md. */
+export const bookAr = {
+  heading: "احجز جلسة",
+  details: [
+    { label: "ما الذي تتوقّعه", value: "حديث سرّي فرديّ مع شيرين — مساحة للتفكير والتأمّل ومساءلة الافتراضات وتحويل البصيرة إلى فعل." },
+    { label: "مدّة الجلسة", value: "60 دقيقة" },
+    { label: "السعر", value: "يرجى الاستفسار عن الأسعار الحاليّة" },
+    { label: "الإلغاء", value: "إلغاء مجّاني حتى 24 ساعة قبل جلستك" },
+  ],
+  noTopic: {
+    title: "اختَر موضوعًا للحجز",
+    body: "اختَر المجال الذي تريد العمل عليه من موضوعات التدريب، وسنطابقك مع المدرِّب المناسب.",
+    cta: "تصفَّح موضوعات التدريب",
+  },
+  confirmed: {
+    heading: "تمّ حجزك — نراك قريبًا.",
+    body: "راجِع بريدك الإلكتروني لتجد رسالة تأكيد بتفاصيل الجلسة. وإلى أن يحين موعدها، قد يفيدك أن تجلس مع أحد أسئلة القيادة العشرة قبل جلستك.",
+    cta: "استكشف الأسئلة العشرة",
+  },
+} as const;
