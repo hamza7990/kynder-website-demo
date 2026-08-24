@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { TrackLink } from '@/components/analytics/track-link';
 import { buttonVariants, Container } from '@/components/ui';
 import { Reveal } from '@/lib/motion';
-import { about as staticAbout } from '@/data/about';
+import { about as staticAbout, aboutAr } from '@/data/about';
 import { site } from '@/data/site';
 import { buildPageMetadata, pageSeo } from '@/data/seo';
+import type { Locale } from '@/i18n/config';
 import { isLocale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
+import { pa } from '@/lib/i18n/pick-ar';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getFoundersContent, type FounderProfile } from '@/lib/content';
 
@@ -16,7 +18,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return buildPageMetadata(pageSeo.about, staticAbout.heading, isLocale(locale) ? locale : 'en');
+  const loc = isLocale(locale) ? locale : 'en';
+  const heading = loc === 'ar' ? aboutAr.headingMeetFounders : staticAbout.heading;
+  return buildPageMetadata(pageSeo.about, heading, loc);
 }
 
 // Rendered per request so founder-profile edits appear immediately.
@@ -24,7 +28,7 @@ export const dynamic = 'force-dynamic';
 
 const isRenderable = (v: string | null): v is string => !!v && /^(https?:\/\/|\/)/.test(v);
 
-function FounderCard({ founder }: { founder: FounderProfile }) {
+function FounderCard({ founder, locale = 'en' }: { founder: FounderProfile; locale?: Locale }) {
   const paragraphs = (founder.bio ?? '').split(/\n{2,}/).filter((p) => p.trim().length > 0);
   return (
     // `immediate`: founder profiles are above the fold — they must paint at first
@@ -40,7 +44,7 @@ function FounderCard({ founder }: { founder: FounderProfile }) {
             />
           ) : (
             <div className="flex aspect-[4/5] w-full items-center justify-center rounded-lg border border-ink-20 bg-cream-card p-8 text-center">
-              <span className="text-small text-ink-70">{founder.portrait ?? '[PENDING: portrait]'}</span>
+              <span className="text-small text-ink-70">{founder.portrait ?? pa(locale, aboutAr.pendingPortrait, '[PENDING: portrait]')}</span>
             </div>
           )}
         </div>
@@ -49,7 +53,7 @@ function FounderCard({ founder }: { founder: FounderProfile }) {
           {founder.title ? (
             <p className="text-body font-semibold text-terracotta-text">{founder.title}</p>
           ) : (
-            <p className="text-small text-ink-60">[PENDING: title]</p>
+            <p className="text-small text-ink-60">{pa(locale, aboutAr.pendingTitle, '[PENDING: title]')}</p>
           )}
           {paragraphs.length > 0 ? (
             <div className="flex flex-col gap-3">
@@ -60,7 +64,7 @@ function FounderCard({ founder }: { founder: FounderProfile }) {
               ))}
             </div>
           ) : (
-            <p className="text-small text-ink-60">[PENDING: bio]</p>
+            <p className="text-small text-ink-60">{pa(locale, aboutAr.pendingBio, '[PENDING: bio]')}</p>
           )}
         </div>
       </article>
@@ -80,7 +84,14 @@ export default async function AboutPage({
   // Count-aware heading — works for two, one, or none. No hardcoded two-column
   // layout: founders flow in a centred wrap, so one card centres and two sit
   // side by side without a collapsed grid.
-  const heading = founders.length === 1 ? `Meet ${founders[0]!.name}` : 'Meet the founders';
+  const heading =
+    locale === 'ar'
+      ? founders.length === 1
+        ? aboutAr.headingMeetName(founders[0]!.name)
+        : aboutAr.headingMeetFounders
+      : founders.length === 1
+        ? `Meet ${founders[0]!.name}`
+        : 'Meet the founders';
 
   return (
     <section className="py-section-lg">
@@ -112,7 +123,7 @@ export default async function AboutPage({
           {founders.length > 0 ? (
             <div className="flex flex-wrap justify-center gap-x-12 gap-y-16">
               {founders.map((f) => (
-                <FounderCard key={f.id} founder={f} />
+                <FounderCard key={f.id} founder={f} locale={locale} />
               ))}
             </div>
           ) : null}
@@ -123,7 +134,7 @@ export default async function AboutPage({
               href={localeHref(locale, '/book')}
               className={buttonVariants({ variant: 'primary', size: 'md' })}
             >
-              Book a session
+              {pa(locale, aboutAr.ctaLabel, 'Book a session')}
             </TrackLink>
           </Reveal>
         </div>
@@ -131,3 +142,4 @@ export default async function AboutPage({
     </section>
   );
 }
+

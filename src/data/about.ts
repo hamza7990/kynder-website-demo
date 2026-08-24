@@ -22,3 +22,21 @@ export const about = {
     "As an ICF-certified coach, Shereen coaches people across all career stages — from students and emerging professionals to managers, senior leaders and C-suite executives. Her coaching provides a confidential space to think, reflect, challenge assumptions, build confidence, navigate difficult decisions and turn insight into action. Shereen holds a Professional Doctorate in Leadership & Cultural Transformation with Distinction and is the author of The Currency of Kindness. Her work explores the relationship between kindness, human behaviour, leadership and organisational performance. She is also Managing Director of the Global Kindness Institute across Asia, Africa and the Middle East and an international speaker.",
   ctaLabel: "Talk to Shereen",
 } as const;
+
+/**
+ * Arabic for the /about page (A3 DRAFT — awaiting owner approval).
+ * Terminology per docs/GLOSSARY-AR.md; masculine-generic imperative address.
+ * The dynamic heading (Meet X / Meet the founders) is built in the page, so
+ * both forms are provided here. Proper nouns stay in their original script.
+ */
+export const aboutAr = {
+  /** Used when there is exactly one founder — `تعرَّف على ${name}` */
+  headingMeetName: (name: string) => `تعرَّف على ${name}`,
+  /** Used when there are two+ founders */
+  headingMeetFounders: "تعرَّف على المؤسِّسين",
+  ctaLabel: "تحدَّث إلى شيرين",
+  pendingPortrait: "[في الانتظار: صورة شخصيّة]",
+  pendingTitle: "[في الانتظار: المسمّى الوظيفي]",
+  pendingBio: "[في الانتظار: السيرة الذاتيّة]",
+} as const;
+
