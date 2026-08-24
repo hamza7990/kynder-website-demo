@@ -20,7 +20,7 @@ export function CoachPool({ locale = 'en' }: { locale?: Locale }) {
             key={i}
             style={{
               animationDelay: `${i * 700}ms`,
-              marginLeft: i === 0 ? undefined : '-0.75rem',
+              marginInlineStart: i === 0 ? undefined : '-0.75rem',
               zIndex: COACH_FACES.length - i,
             }}
             className="animate-float inline-flex h-14 w-14 overflow-hidden rounded-full border-2 border-cream bg-cream-card shadow-1"
