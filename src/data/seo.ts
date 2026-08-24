@@ -13,6 +13,7 @@
 
 import type { Metadata } from 'next';
 import type { Locale } from '@/i18n/config';
+import { pa } from '@/lib/i18n/pick-ar';
 import { site } from './site';
 
 /** Prefix a canonical page path with a locale: '/' → '/en', '/about/' → '/en/about/'. */
@@ -25,44 +26,62 @@ export interface PageSeo {
   path: string;
   /** Full <title> when the route needs to override the template (home only). */
   absoluteTitle?: string;
+  /** Arabic override for `absoluteTitle` (A3 DRAFT). */
+  absoluteTitleAr?: string;
   description: string;
+  /** Arabic meta/OG description (A3 DRAFT — awaiting owner approval). */
+  descriptionAr: string;
 }
 
 export const pageSeo = {
   home: {
     path: '/',
     absoluteTitle: 'KYNDER — Kind leadership is strong leadership',
+    absoluteTitleAr: 'KYNDER — القيادة اللطيفة قيادة قوية',
     description:
       'Human-led leadership coaching with Dr. Shereen Williams, grounded in doctoral research into what makes leaders effective across cultures.',
+    descriptionAr:
+      'تدريب قيادي إنساني الطابع مع د. شيرين ويليامز، يستند إلى أبحاث دكتوراه في ما يجعل القادة فاعلين عبر الثقافات.',
   },
   questions: {
     path: '/questions/',
     description:
       'The 10 Leadership Questions — each with five small, practical steps to work through at your own pace.',
+    descriptionAr:
+      'أسئلة القيادة العشرة — لكلٍّ منها خمس خطوات عمليّة صغيرة تخوضها على وتيرتك الخاصّة.',
   },
   topics: {
     path: '/topics/',
     description:
       'Choose a coaching topic, not a face. Kynder matches you to the right accredited coach for the area you want to work on.',
+    descriptionAr:
+      'اختَر موضوعًا للتدريب، لا وجهًا. تطابقك KYNDER مع المدرِّب المعتمَد المناسب للمجال الذي تريد العمل عليه.',
   },
   book: {
     path: '/book/',
     description:
       'Book a 1-on-1 leadership coaching session. Pick your topic and Kynder matches you to the right coach.',
+    descriptionAr:
+      'احجز جلسة تدريب قيادي فرديّة. اختَر موضوعك وتطابقك KYNDER مع المدرِّب المناسب.',
   },
   about: {
     path: '/about/',
     description:
       'Dr. Shereen Williams — leadership coach with 25+ years of experience and doctoral research across 17+ countries.',
+    descriptionAr:
+      'د. شيرين ويليامز — مدرِّبة قيادة بخبرة تتجاوز 25 عامًا وأبحاث دكتوراه في أكثر من 17 دولة.',
   },
   contact: {
     path: '/contact/',
     description: 'Get in touch with Kynder about leadership coaching and 1-on-1 sessions.',
+    descriptionAr: 'تواصَل مع KYNDER بشأن التدريب القيادي والجلسات الفرديّة.',
   },
 } satisfies Record<string, PageSeo>;
 
 /** Open Graph image (generated at build by src/app/opengraph-image.tsx). */
 export const ogImageAlt = 'KYNDER — kind leadership is strong leadership';
+/** Arabic OG image alt (A3 DRAFT). */
+export const ogImageAltAr = 'KYNDER — القيادة اللطيفة قيادة قوية';
 
 /**
  * Absolute-relative ref to the generated OG image. Set explicitly on every page:
@@ -78,27 +97,31 @@ export const ogImage = { url: '/opengraph-image', width: 1200, height: 630, alt:
  * matching Open Graph / Twitter fields. The OG/Twitter image is injected for
  * every route by the opengraph-image file convention, so it is not set here.
  *
- * NB (A2): descriptions stay English on /ar until A3 translates client copy — the
- * hreflang wiring is what matters here, not the (still-English) description text.
+ * A3: descriptions, the home absolute title and the OG image alt are resolved to
+ * Arabic under /ar via `pa` (DRAFT). `title` is passed in already-localized by the
+ * caller (page name from the localized data). The hreflang wiring is unchanged.
  */
 export function buildPageMetadata(seo: PageSeo, title: string, locale: Locale = 'en'): Metadata {
-  const fullTitle = seo.absoluteTitle ?? `${title} | ${site.name}`;
+  const absoluteTitle = pa(locale, seo.absoluteTitleAr, seo.absoluteTitle ?? '') || undefined;
+  const description = pa(locale, seo.descriptionAr, seo.description);
+  const fullTitle = absoluteTitle ?? `${title} | ${site.name}`;
   const canonical = localizePath(locale, seo.path);
   const languages = {
     en: localizePath('en', seo.path),
     ar: localizePath('ar', seo.path),
     'x-default': localizePath('en', seo.path),
   };
+  const image = { ...ogImage, alt: pa(locale, ogImageAltAr, ogImageAlt) };
   return {
-    title: seo.absoluteTitle ? { absolute: seo.absoluteTitle } : title,
-    description: seo.description,
+    title: absoluteTitle ? { absolute: absoluteTitle } : title,
+    description,
     alternates: { canonical, languages },
     openGraph: {
       title: fullTitle,
-      description: seo.description,
+      description,
       url: canonical,
       locale: locale === 'ar' ? 'ar_AR' : 'en_GB',
-      images: [ogImage],
+      images: [image],
     },
     // card + image must be repeated here: a page-level `twitter` object replaces
     // the root one rather than deep-merging, so it would otherwise fall back to
@@ -106,8 +129,8 @@ export function buildPageMetadata(seo: PageSeo, title: string, locale: Locale = 
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
-      description: seo.description,
-      images: [ogImage.url],
+      description,
+      images: [image.url],
     },
   };
 }

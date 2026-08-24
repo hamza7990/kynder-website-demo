@@ -30,6 +30,7 @@ import {
 } from '@/data/topics';
 import { questions as staticQuestions, type Question } from '@/data/questions';
 import type { Locale } from '@/i18n/config';
+import { pa } from '@/lib/i18n/pick-ar';
 
 /** Load all site settings into a plain map. Returns {} if the DB is unreachable. */
 const getSettings = cache(async (): Promise<Record<string, string>> => {
@@ -167,14 +168,11 @@ export const getFoundersContent = cache(
 );
 
 // ─── Bilingual fallback (A2 Slice 6) ────────────────────────────────────────
-// Under the `ar` locale, prefer the Arabic value when it is present and
-// non-blank; otherwise fall back to English. Under `en`, always English. An
-// empty/whitespace Arabic string is treated as absent so the render is never
-// blank. In A2 no Arabic is authored yet, so `ar` resolves to English here — the
-// plumbing is inert until A3 fills the `*Ar` columns.
+// Resolves DB-backed Arabic content. Delegates to the shared `pa` primitive so
+// there is ONE implementation of the ar-else-en rule across the app (static copy
+// in src/data uses `pa` directly — see src/lib/i18n/pick-ar.ts).
 function preferAr(locale: Locale, ar: string | null | undefined, en: string): string {
-  if (locale === 'ar' && ar && ar.trim().length > 0) return ar;
-  return en;
+  return pa(locale, ar, en);
 }
 
 // ─── Questions ──────────────────────────────────────────────────────────────

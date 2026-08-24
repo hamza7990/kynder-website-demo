@@ -16,6 +16,8 @@
  * line is verbatim and unchanged.
  */
 
+import type { Locale } from "@/i18n/config";
+
 export type Pillar =
   | "COURAGE"
   | "COMMUNICATION"
@@ -283,3 +285,22 @@ export const pillars: Pillar[] = [
   "CONSISTENCY",
   "GROWTH MINDSET",
 ];
+
+/**
+ * Arabic pillar labels (A3 DRAFT) — the six pillars per docs/GLOSSARY-AR.md.
+ * The pillar KEYS stay the English enum (they are data identifiers, not copy);
+ * only the displayed label is localized. Used by the pillar badges and filter.
+ */
+export const pillarLabelsAr: Record<Pillar, string> = {
+  COURAGE: "الشجاعة",
+  COMMUNICATION: "التواصل",
+  EMPATHY: "التعاطف",
+  "SELF-AWARENESS": "الوعي بالذات",
+  CONSISTENCY: "الثبات",
+  "GROWTH MINDSET": "عقلية النمو",
+};
+
+/** Localized pillar label: Arabic under `ar`, the English enum otherwise. */
+export function pillarLabel(locale: Locale, pillar: Pillar): string {
+  return locale === "ar" ? pillarLabelsAr[pillar] : pillar;
+}
