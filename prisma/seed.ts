@@ -171,9 +171,10 @@ async function main() {
     qIndex++;
   }
 
-  // 3. Seed Topics (upsert by `slug` → idempotent). English fields only — the
-  //    `titleAr`/`blurbAr` columns are never written here, so a re-seed preserves
-  //    any Arabic edited in the admin (NULL until A3). No Arabic values in A2.
+  // 3. Seed Topics (upsert by `slug` → idempotent). The English upsert never
+  //    touches `titleAr`/`blurbAr`. A3 authored Arabic DRAFTS in src/data; we
+  //    backfill them ONLY into rows where `titleAr` is still NULL (updateMany
+  //    guard) — fresh deploy shows Arabic on /ar, admin edits are left untouched.
   let tIndex = 0;
   for (const t of topics) {
     await prisma.topic.upsert({
@@ -192,6 +193,12 @@ async function main() {
         order: tIndex,
       },
     });
+    if (t.titleAr && t.blurbAr) {
+      await prisma.topic.updateMany({
+        where: { slug: t.slug, titleAr: null },
+        data: { titleAr: t.titleAr, blurbAr: t.blurbAr },
+      });
+    }
     tIndex++;
   }
 

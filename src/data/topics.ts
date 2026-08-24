@@ -13,6 +13,10 @@
  * client copy without approval.
  *
  * `slug` is derived kebab-case from the title. The brief specifies no slugs.
+ *
+ * ARABIC (A3): `titleAr`/`blurbAr` are transcreations, DRAFT and awaiting owner
+ * approval (see docs/PENDING.md and docs/AR-REVIEW-TOPICS.md). Voice and terms per
+ * docs/GLOSSARY-AR.md; masculine-generic imperative address. English is verbatim.
  */
 
 export type Cluster = "conversations" | "team-trust" | "self" | "growth";
@@ -23,9 +27,9 @@ export type Topic = {
   blurb: string;
   cluster: Cluster;
   /**
-   * A2 Slice 6 — parallel Arabic content. Absent in A2 (authored in A3). The
-   * resolver prefers it under the `ar` locale and falls back to the English
-   * `title`/`blurb` otherwise — never a blank render.
+   * A2 Slice 6 — parallel Arabic content. Authored in A3 (DRAFT, awaiting owner
+   * approval). The resolver prefers it under the `ar` locale and falls back to the
+   * English `title`/`blurb` otherwise — never a blank render.
    */
   titleAr?: string;
   blurbAr?: string;
@@ -37,90 +41,120 @@ export const topics: Topic[] = [
     title: "Having hard conversations",
     blurb: "say what needs saying, without losing the relationship",
     cluster: "conversations",
+    titleAr: "خوض المحادثات الصعبة",
+    blurbAr: "قُلْ ما يجب أن يُقال، دون أن تخسر العلاقة",
   },
   {
     slug: "listening-better",
     title: "Listening better",
     blurb: "move from waiting to reply, to actually hearing people",
     cluster: "conversations",
+    titleAr: "الإنصات على نحوٍ أفضل",
+    blurbAr: "انتقِل من انتظار دورك في الردّ إلى أن تسمع الناس فعلًا",
   },
   {
     slug: "giving-and-receiving-feedback",
     title: "Giving and receiving feedback",
     blurb: "feedback that lands, and feedback you can actually use",
     cluster: "conversations",
+    titleAr: "تقديم الملاحظات وتلقّيها",
+    blurbAr: "ملاحظاتٌ تصل، وملاحظاتٌ يمكنك الاستفادة منها فعلًا",
   },
   {
     slug: "managing-conflict-on-your-team",
     title: "Managing conflict on your team",
     blurb: "address tension before it becomes dysfunction",
     cluster: "conversations",
+    titleAr: "إدارة الخلاف داخل فريقك",
+    blurbAr: "عالِج التوتّر قبل أن يتحوّل إلى خللٍ في العمل",
   },
   {
     slug: "leading-through-change",
     title: "Leading through change",
     blurb: "keep your team steady when the ground is shifting",
     cluster: "team-trust",
+    titleAr: "القيادة عبر التغيير",
+    blurbAr: "أبقِ فريقك ثابتًا حين تتزعزع الأرض من تحت الأقدام",
   },
   {
     slug: "delegation-and-letting-go",
     title: "Delegation and letting go",
     blurb: "hand off real ownership, not just tasks",
     cluster: "team-trust",
+    titleAr: "التفويض والتخلّي عن التحكّم",
+    blurbAr: "فوِّض مسؤوليّةً حقيقيّة، لا مجرّد مهامّ",
   },
   {
     slug: "building-trust-as-a-new-manager",
     title: "Building trust as a new manager",
     blurb: "earn credibility in the first 90 days",
     cluster: "team-trust",
+    titleAr: "بناء الثقة كمديرٍ جديد",
+    blurbAr: "اكسِب المصداقيّة في أوّل تسعين يومًا",
   },
   {
     slug: "building-psychological-safety",
     title: "Building psychological safety",
     blurb: "make it safe for your team to speak up and fail forward",
     cluster: "team-trust",
+    titleAr: "بناء الأمان النفسي",
+    blurbAr: "اجعل من الآمن لفريقك أن يجهر برأيه وأن يُخطئ ليتعلّم",
   },
   {
     slug: "imposter-syndrome",
     title: "Imposter syndrome",
     blurb: "lead confidently even when you feel unsure",
     cluster: "self",
+    titleAr: "متلازمة المحتال",
+    blurbAr: "قُدْ بثقةٍ حتى حين لا تشعر باليقين",
   },
   {
     slug: "burnout-and-sustainable-leadership",
     title: "Burnout and sustainable leadership",
     blurb: "lead well without running yourself into the ground",
     cluster: "self",
+    titleAr: "الاحتراق الوظيفي والقيادة المستدامة",
+    blurbAr: "قُدْ بإتقان دون أن تُنهك نفسك حتى الانهيار",
   },
   {
     slug: "work-life-boundaries",
     title: "Work-life boundaries",
     blurb: "lead fully without disappearing from your own life",
     cluster: "self",
+    titleAr: "الحدود بين العمل والحياة",
+    blurbAr: "قُدْ بحضورٍ كامل دون أن تختفي من حياتك أنت",
   },
   {
     slug: "navigating-up",
     title: "Navigating up",
     blurb: "manage expectations with your own manager or board",
     cluster: "growth",
+    titleAr: "إدارة العلاقة مع مَن هم أعلى منك",
+    blurbAr: "أدِرْ التوقّعات مع مديرك أو مجلس إدارتك",
   },
   {
     slug: "executive-presence",
     title: "Executive presence",
     blurb: "show up with authority in the room that matters",
     cluster: "growth",
+    titleAr: "الحضور القيادي",
+    blurbAr: "احضُر بمهابةٍ وثقلٍ في الغرفة التي تهمّ",
   },
   {
     slug: "career-transitions",
     title: "Career transitions",
     blurb: "step into a bigger role, or a different one entirely",
     cluster: "growth",
+    titleAr: "التحوّلات المهنيّة",
+    blurbAr: "انتقِل إلى دورٍ أكبر، أو إلى دورٍ مختلفٍ تمامًا",
   },
   {
     slug: "cross-cultural-leadership",
     title: "Cross-cultural leadership",
     blurb: "lead well across different markets and teams",
     cluster: "growth",
+    titleAr: "القيادة عبر الثقافات",
+    blurbAr: "قُدْ باقتدارٍ عبر أسواقٍ وفرقٍ مختلفة",
   },
 ];
 

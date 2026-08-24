@@ -46,9 +46,10 @@ sign-off; see section 11.
 
 ## 4. Coaching Topics page
 
-All 15 topics themselves are live as written. The items below are wording **we
-drafted** to structure the page (the brief did not supply them) and need your
-sign-off — approve as-is, edit, or tell us to hide them:
+All 15 topics themselves are live as written (in **English**). The **Arabic**
+translation of the 15 topics is a draft awaiting your sign-off; see section 11. The
+items below are wording **we drafted** to structure the page (the brief did not
+supply them) and need your sign-off — approve as-is, edit, or tell us to hide them:
 
 | What we need | Where it shows | Blocks launch |
 |---|---|---|
@@ -124,7 +125,7 @@ conventional neutral default), applied consistently.
 | Batch | What it covers | Review document | Status |
 |---|---|---|---|
 | 1 | The 10 questions + their 50 steps | `docs/AR-REVIEW-QUESTIONS.md` (with back-translations) | **Draft — please review** |
-| 2 | The 15 coaching topics | (to follow) | Not started |
+| 2 | The 15 coaching topics | `docs/AR-REVIEW-TOPICS.md` (with back-translations) | **Draft — please review** |
 | 3 | Page copy + search/social descriptions | (to follow) | Not started |
 | 4 | Forms, validation, empty/error states | (to follow) | Not started |
 | 5 | Admin interface | (to follow) | Not started |
