@@ -121,6 +121,51 @@ export const getAboutContent = cache(async () => {
   };
 });
 
+// ─── Founders (Workstream B) ────────────────────────────────────────────────
+export interface FounderProfile {
+  id: string;
+  name: string;
+  title: string | null; // localized; null when unset (renders nothing, never invented)
+  bio: string | null; // localized
+  portrait: string | null; // path/URL, or null → PENDING frame
+}
+
+/**
+ * Published founder profiles for /about, ordered. Returns whatever is published:
+ * two, one, or none — the page must render all three gracefully. Arabic title/bio
+ * prefer the *Ar columns, falling back to English (never blank). On a DB error we
+ * return the shipped founder (Shereen) so /about is never accidentally empty; a
+ * reachable DB with zero published rows correctly returns [] (the "none" state).
+ */
+export const getFoundersContent = cache(
+  async (locale: Locale = 'en'): Promise<FounderProfile[]> => {
+    try {
+      const rows = await db.user.findMany({
+        where: { published: true },
+        orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }],
+        select: { id: true, name: true, title: true, titleAr: true, bio: true, bioAr: true, avatar: true },
+      });
+      return rows.map((r) => ({
+        id: r.id,
+        name: r.name,
+        title: r.title ? preferAr(locale, r.titleAr, r.title) : null,
+        bio: r.bio ? preferAr(locale, r.bioAr, r.bio) : null,
+        portrait: r.avatar && r.avatar.trim().length > 0 ? r.avatar : null,
+      }));
+    } catch {
+      return [
+        {
+          id: 'shereen',
+          name: 'Dr Shereen Williams',
+          title: staticAbout.intro,
+          bio: `${staticAbout.bio}\n\n${staticAbout.credentials}`,
+          portrait: staticAbout.portrait,
+        },
+      ];
+    }
+  },
+);
+
 // ─── Bilingual fallback (A2 Slice 6) ────────────────────────────────────────
 // Under the `ar` locale, prefer the Arabic value when it is present and
 // non-blank; otherwise fall back to English. Under `en`, always English. An

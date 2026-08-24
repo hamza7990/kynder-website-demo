@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { questions } from '../src/data/questions';
 import { topics } from '../src/data/topics';
+import { about } from '../src/data/about';
 
 const prisma = new PrismaClient();
 
@@ -29,7 +30,19 @@ async function ensureAdmin(
   rawEmail: string | undefined,
   password: string | undefined,
   profile: AdminProfile,
-  { required, label, defaultLocale }: { required: boolean; label: string; defaultLocale: string },
+  {
+    required,
+    label,
+    defaultLocale,
+    published = false,
+    displayOrder = 0,
+  }: {
+    required: boolean;
+    label: string;
+    defaultLocale: string;
+    published?: boolean;
+    displayOrder?: number;
+  },
 ): Promise<void> {
   const email = rawEmail?.trim().toLowerCase();
 
@@ -46,22 +59,29 @@ async function ensureAdmin(
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    // Refresh profile copy, but DELIBERATELY leave passwordHash, role AND locale
-    // untouched — the interface language follows the account and a human may have
-    // switched it in the app since the last seed.
-    await prisma.user.update({
-      where: { email },
-      data: { role: 'ADMIN', isActive: true, ...profile },
-    });
-    console.log(`  - ${label} ${email}: already existed — profile refreshed, password + locale left unchanged.`);
+    // Only ensure access (role + active). Profile copy (name/title/bio/portrait/
+    // specialties), locale, published state, display order and password are
+    // ADMIN-OWNED after creation — a founder edits them in the dashboard, and a
+    // re-seed must never clobber those edits.
+    await prisma.user.update({ where: { email }, data: { role: 'ADMIN', isActive: true } });
+    console.log(`  - ${label} ${email}: already existed — access ensured; profile left for the admin to own.`);
     return;
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
   await prisma.user.create({
-    data: { email, passwordHash, role: 'ADMIN', isActive: true, locale: defaultLocale, ...profile },
+    data: {
+      email,
+      passwordHash,
+      role: 'ADMIN',
+      isActive: true,
+      locale: defaultLocale,
+      published,
+      displayOrder,
+      ...profile,
+    },
   });
-  console.log(`  - ${label} ${email}: created (locale '${defaultLocale}').`);
+  console.log(`  - ${label} ${email}: created (locale '${defaultLocale}', published=${published}).`);
 }
 
 async function main() {
@@ -71,19 +91,26 @@ async function main() {
   //    password lives in this file. The primary admin (ADMIN_EMAIL/ADMIN_PASSWORD)
   //    is required; a second admin (ADMIN2_EMAIL/ADMIN2_PASSWORD) is created only
   //    if that second pair is also set. Both are idempotent (see ensureAdmin).
+  // Shereen's founder profile. Her proof points (25+ years, cross-cultural work,
+  // the doctorate, The Currency of Kindness, GKI) live INSIDE her bio so they are
+  // attributed to her specifically and never read as claims about both founders.
+  // Sourced verbatim from src/data/about.ts (client-supplied), not invented here.
   const founderProfile: AdminProfile = {
     name: 'Dr. Shereen Williams',
-    title: 'Founder of KYNDER | ICF-Certified Coach',
-    avatar: '/shereen-williams.jpg',
-    bio: 'Professional Doctorate in Leadership & Cultural Transformation with Distinction. Author of The Currency of Kindness.',
+    title: about.intro,
+    avatar: about.portrait,
+    bio: `${about.bio}\n\n${about.credentials}`,
     specialties: 'having-hard-conversations,executive-presence,leading-through-change,cross-cultural-leadership',
   };
   // Interface-language defaults (only applied on first CREATE — see ensureAdmin).
   // One admin prefers Arabic, the other English; both are overridable via env.
+  // Shereen is published on /about by default; ordered first.
   await ensureAdmin(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD, founderProfile, {
     required: true,
     label: 'primary admin',
     defaultLocale: normalizeLocale(process.env.ADMIN_LOCALE, 'en'),
+    published: true,
+    displayOrder: 0,
   });
 
   // Second admin: a plain ADMIN with no founder profile. The display name is
@@ -92,11 +119,20 @@ async function main() {
   const admin2Name = admin2Email
     ? (admin2Email.split('@')[0] ?? 'admin').replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
     : 'Admin';
+  // Hisham (second founder): identity only. No title/bio/portrait is written for
+  // him — his founder profile stays empty and UNPUBLISHED until he supplies real
+  // content and publishes himself from the dashboard.
   await ensureAdmin(
     process.env.ADMIN2_EMAIL,
     process.env.ADMIN2_PASSWORD,
     { name: admin2Name, title: null, avatar: null, bio: null, specialties: null },
-    { required: false, label: 'second admin', defaultLocale: normalizeLocale(process.env.ADMIN2_LOCALE, 'ar') },
+    {
+      required: false,
+      label: 'second admin',
+      defaultLocale: normalizeLocale(process.env.ADMIN2_LOCALE, 'ar'),
+      published: false,
+      displayOrder: 1,
+    },
   );
 
   // NOTE: The two fabricated coaches ("Sarah Jenkins" and "Marcus Vance") were

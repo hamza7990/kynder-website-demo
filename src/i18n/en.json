@@ -41,7 +41,7 @@
       "content": "Hero & Home CMS",
       "questions": "10 Leadership Questions",
       "topics": "15 Coaching Topics",
-      "about": "About Dr. Shereen",
+      "about": "Founders & About",
       "settings": "Settings & Brand",
       "myBookings": "My Bookings",
       "myProfile": "My Profile & Bio"
@@ -157,6 +157,27 @@
     "assignedCoach": "Assigned Coach",
     "unassigned": "Unassigned",
     "actionStatus": "Action Status"
+  },
+  "founders": {
+    "title": "Founders & About",
+    "description": "Edit each founder's public profile, publish or unpublish them, and set the order they appear on the About page.",
+    "badge": "Public profiles",
+    "published": "Published on the About page",
+    "unpublished": "Unpublished — hidden from About",
+    "displayOrder": "Display order",
+    "portrait": "Portrait (real photograph only)",
+    "nameLabel": "Display name",
+    "titleEn": "Title / role (English)",
+    "titleAr": "Title / role (Arabic)",
+    "bioEn": "Bio & experience (English)",
+    "bioAr": "Bio & experience (Arabic)",
+    "arabicNote": "Arabic (draft — falls back to English until reviewed)",
+    "save": "Save profile",
+    "homeSection": "Home page highlights",
+    "homeHint": "These appear on the home page, not the About page.",
+    "homeAboutHeading": "Home ‘about’ heading",
+    "homeAboutPortrait": "Home ‘about’ portrait",
+    "saveHome": "Save home highlights"
   },
   "messages": {
     "title": "Contact Messages",
