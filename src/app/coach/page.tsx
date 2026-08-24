@@ -2,6 +2,7 @@ import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth';
 import { PageHeader } from '@/components/dashboard/page-header';
 import { StatCard } from '@/components/dashboard/stat-card';
+import { DashIcon } from '@/components/dashboard/dash-icon';
 import { LiveBookingsList } from '@/components/dashboard/live-bookings-list';
 import { getI18n } from '@/i18n/server';
 
@@ -37,21 +38,21 @@ export default async function CoachBookingsPage() {
           title={t('coachDashboard.totalAssigned')}
           value={bookings.length}
           description={t('coachDashboard.totalAssignedDesc')}
-          icon={<span className="text-2xl">📅</span>}
+          icon={<DashIcon name="bookings" className="h-6 w-6" />}
           className="hover-lift"
         />
         <StatCard
           title={t('coachDashboard.pendingScheduled')}
           value={pendingCount}
           description={t('coachDashboard.pendingScheduledDesc')}
-          icon={<span className="text-2xl">⏳</span>}
+          icon={<DashIcon name="pending" className="h-6 w-6" />}
           className="hover-lift"
         />
         <StatCard
           title={t('coachDashboard.completed')}
           value={completedCount}
           description={t('coachDashboard.completedDesc')}
-          icon={<span className="text-2xl">✅</span>}
+          icon={<DashIcon name="completed" className="h-6 w-6" />}
           className="hover-lift"
         />
       </div>

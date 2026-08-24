@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { cn } from '@/lib/cn';
+import { DashIcon } from '@/components/dashboard/dash-icon';
 
 export interface Toast {
   id: string;
@@ -49,11 +50,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               toast.type === 'info' && 'border-navy/20 bg-cream-card text-navy-deep'
             )}
           >
-            <span className="text-xl">
-              {toast.type === 'success' && '✅'}
-              {toast.type === 'error' && '❌'}
-              {toast.type === 'info' && '💡'}
-            </span>
+            <DashIcon
+              name={toast.type === 'success' ? 'success' : toast.type === 'error' ? 'error' : 'info'}
+              className="mt-0.5 h-5 w-5 shrink-0"
+            />
 
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-small">{toast.title}</p>
@@ -63,10 +63,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             </div>
 
             <button
+              type="button"
+              aria-label="Dismiss"
               onClick={() => removeToast(toast.id)}
-              className="text-xs font-bold opacity-60 hover:opacity-100 p-1"
+              className="p-1 text-base font-bold leading-none opacity-60 hover:opacity-100"
             >
-              ✕
+              &times;
             </button>
           </div>
         ))}

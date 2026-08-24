@@ -89,7 +89,7 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`🔍 ${t('coaches.searchPlaceholder')}`}
+            placeholder={t('coaches.searchPlaceholder')}
             className="w-full rounded-lg border border-ink-20 bg-cream py-2 ps-3 pe-8 text-small text-navy-deep focus:outline-none focus:ring-1 focus:ring-terracotta transition-colors"
           />
           {search && (
@@ -97,7 +97,7 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
               onClick={() => setSearch('')}
               className="absolute end-2.5 top-2.5 text-small font-bold text-ink-60 hover:text-navy-deep"
             >
-              ✕
+              &times;
             </button>
           )}
         </div>
@@ -210,7 +210,7 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
                         href={`/admin/coaches/${c.id}`}
                         className="inline-block rounded-md border border-ink-20 bg-cream px-3 py-1.5 text-small font-semibold text-navy-deep hover:bg-cream-card btn-press transition-colors"
                       >
-                        ✏️ {t('common.edit')}
+                        {t('common.edit')}
                       </Link>
 
                       {c.role !== 'ADMIN' && (
@@ -220,7 +220,7 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
                             onClick={() => handleToggleStatus(c.id, c.isActive, c.name)}
                             className="rounded-md border border-ink-20 bg-cream px-3 py-1.5 text-small font-semibold text-ink-70 hover:bg-cream-card btn-press transition-colors"
                           >
-                            {c.isActive ? `⏸️ ${t('coaches.deactivate')}` : `▶️ ${t('coaches.activate')}`}
+                            {c.isActive ? t('coaches.deactivate') : t('coaches.activate')}
                           </button>
 
                           <button
@@ -228,7 +228,7 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
                             onClick={() => handleDelete(c.id, c.name)}
                             className="rounded-md border border-danger-soft bg-danger-soft px-3 py-1.5 text-small font-semibold text-danger hover:border-danger btn-press transition-colors"
                           >
-                            🗑️ {t('common.delete')}
+                            {t('common.delete')}
                           </button>
                         </>
                       )}

@@ -66,7 +66,7 @@ export function InteractiveForm({
           isLoading={loading}
           className="btn-press"
         >
-          💾 {submitLabel || t('common.saveChanges')}
+          {submitLabel || t('common.saveChanges')}
         </Button>
       </div>
     </form>

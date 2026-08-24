@@ -208,7 +208,6 @@ export function ImageUpload({ name, defaultValue = '', aspectClass = 'aspect-[4/
           <img src={preview} alt={t('imageUpload.preview')} className="h-full w-full object-cover object-top" />
         ) : (
           <div className="flex flex-col items-center gap-2 p-6 text-ink-60">
-            <span className="text-3xl">🖼️</span>
             <span className="text-small font-medium text-navy-deep">{t('imageUpload.dropHint')}</span>
             <span className="text-[11px]">{t('imageUpload.hint')}</span>
           </div>
@@ -248,7 +247,7 @@ export function ImageUpload({ name, defaultValue = '', aspectClass = 'aspect-[4/
           disabled={uploading}
           className="rounded-md border border-ink-20 bg-cream px-3 py-1.5 text-small font-semibold text-navy-deep hover:bg-cream-card btn-press transition-colors disabled:opacity-50"
         >
-          {hasImage ? `🔄 ${t('imageUpload.replace')}` : `📁 ${t('imageUpload.choose')}`}
+          {hasImage ? t('imageUpload.replace') : t('imageUpload.choose')}
         </button>
         {hasImage && !uploading && (
           <button
@@ -256,14 +255,14 @@ export function ImageUpload({ name, defaultValue = '', aspectClass = 'aspect-[4/
             onClick={remove}
             className="rounded-md border border-danger-soft bg-danger-soft px-3 py-1.5 text-small font-semibold text-danger hover:border-danger btn-press transition-colors"
           >
-            🗑️ {t('imageUpload.remove')}
+            {t('imageUpload.remove')}
           </button>
         )}
       </div>
 
       {status === 'error' && error && (
         <p className="text-small font-medium text-danger" role="alert">
-          ⚠️ {error}
+          {error}
         </p>
       )}
     </div>

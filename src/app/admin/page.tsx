@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { PageHeader } from '@/components/dashboard/page-header';
 import { StatCard } from '@/components/dashboard/stat-card';
+import { DashIcon, type DashIconName } from '@/components/dashboard/dash-icon';
 import { buttonVariants } from '@/components/ui';
 import { getI18n } from '@/i18n/server';
 import { formatDate } from '@/lib/format';
@@ -37,47 +38,47 @@ export default async function AdminDashboardPage() {
     }),
   ]);
 
-  const cmsShortcuts = [
+  const cmsShortcuts: { title: string; count: string; href: string; icon: DashIconName; desc: string }[] = [
     {
       title: t('dashboard.cms.questionsTitle'),
       count: t('dashboard.cms.questionsCount', { count: questionsCount }),
       href: '/admin/questions',
-      icon: '❓',
+      icon: 'questions',
       desc: t('dashboard.cms.questionsDesc'),
     },
     {
       title: t('dashboard.cms.topicsTitle'),
       count: t('dashboard.cms.topicsCount', { count: topicsCount }),
       href: '/admin/topics',
-      icon: '🏷️',
+      icon: 'topics',
       desc: t('dashboard.cms.topicsDesc'),
     },
     {
       title: t('dashboard.cms.bioTitle'),
       count: t('dashboard.cms.bioCount'),
       href: '/admin/about',
-      icon: '👩‍💼',
+      icon: 'founders',
       desc: t('dashboard.cms.bioDesc'),
     },
     {
       title: t('dashboard.cms.heroTitle'),
       count: t('dashboard.cms.heroCount'),
       href: '/admin/content',
-      icon: '🏠',
+      icon: 'content',
       desc: t('dashboard.cms.heroDesc'),
     },
     {
       title: t('dashboard.cms.rosterTitle'),
       count: t('dashboard.cms.rosterCount', { count: coachesCount }),
       href: '/admin/coaches',
-      icon: '👥',
+      icon: 'coaches',
       desc: t('dashboard.cms.rosterDesc'),
     },
     {
       title: t('dashboard.cms.settingsTitle'),
       count: t('dashboard.cms.settingsCount'),
       href: '/admin/settings',
-      icon: '⚙️',
+      icon: 'settings',
       desc: t('dashboard.cms.settingsDesc'),
     },
   ];
@@ -111,25 +112,25 @@ export default async function AdminDashboardPage() {
           title={t('dashboard.stats.activeCoaches')}
           value={coachesCount}
           description={t('dashboard.stats.activeCoachesDesc')}
-          icon={<span className="text-2xl">👥</span>}
+          icon={<DashIcon name="coaches" className="h-6 w-6" />}
         />
         <StatCard
           title={t('dashboard.stats.pendingRequests')}
           value={pendingBookings}
           trend={pendingBookings > 0 ? t('dashboard.stats.requiresAction') : t('dashboard.stats.allClear')}
-          icon={<span className="text-2xl">⏳</span>}
+          icon={<DashIcon name="pending" className="h-6 w-6" />}
         />
         <StatCard
           title={t('dashboard.stats.totalBookings')}
           value={totalBookings}
           description={t('dashboard.stats.totalBookingsDesc')}
-          icon={<span className="text-2xl">📅</span>}
+          icon={<DashIcon name="bookings" className="h-6 w-6" />}
         />
         <StatCard
           title={t('dashboard.stats.completedSessions')}
           value={completedBookings}
           description={t('dashboard.stats.completedSessionsDesc')}
-          icon={<span className="text-2xl">✅</span>}
+          icon={<DashIcon name="completed" className="h-6 w-6" />}
         />
       </div>
 
@@ -146,7 +147,7 @@ export default async function AdminDashboardPage() {
               className="group rounded-2xl border border-ink-10 bg-cream-card p-6 shadow-1 transition-colors hover:border-navy hover:bg-cream"
             >
               <div className="flex items-center justify-between">
-                <span className="text-3xl">{c.icon}</span>
+                <DashIcon name={c.icon} className="h-7 w-7 text-navy" />
                 <span className="rounded-full bg-ink-10 px-2.5 py-0.5 text-small font-semibold text-navy-deep">
                   {c.count}
                 </span>

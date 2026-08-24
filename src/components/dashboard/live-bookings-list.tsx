@@ -167,7 +167,7 @@ export function LiveBookingsList({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={`🔍 ${t('bookings.searchPlaceholder')}`}
+            placeholder={t('bookings.searchPlaceholder')}
             className="w-full rounded-lg border border-ink-20 bg-cream py-2 ps-3 pe-8 text-small text-navy-deep focus:outline-none focus:ring-1 focus:ring-terracotta transition-colors"
           />
           {searchQuery && (
@@ -175,7 +175,7 @@ export function LiveBookingsList({
               onClick={() => setSearchQuery('')}
               className="absolute end-2.5 top-2.5 text-small font-bold text-ink-60 hover:text-navy-deep"
             >
-              ✕
+              &times;
             </button>
           )}
         </div>
@@ -233,9 +233,9 @@ export function LiveBookingsList({
                       className="inline-flex items-center gap-1.5 rounded-md border border-ink-10 bg-cream px-2.5 py-1 text-small font-medium hover:border-terracotta hover:text-terracotta btn-press transition-colors"
                       title={t('bookings.copyEmailTitle')}
                     >
-                      <span>📧 {b.clientEmail}</span>
+                      <span>{b.clientEmail}</span>
                       <span className="text-[10px] opacity-70">
-                        {copiedId === `email-${b.id}` ? `✓ ${t('bookings.copied')}` : '📋'}
+                        {copiedId === `email-${b.id}` ? t('bookings.copied') : ''}
                       </span>
                     </button>
 
@@ -245,19 +245,19 @@ export function LiveBookingsList({
                         className="inline-flex items-center gap-1.5 rounded-md border border-ink-10 bg-cream px-2.5 py-1 text-small font-medium hover:border-terracotta hover:text-terracotta btn-press transition-colors"
                         title={t('bookings.copyPhoneTitle')}
                       >
-                        <span>📞 {b.clientPhone}</span>
+                        <span>{b.clientPhone}</span>
                         <span className="text-[10px] opacity-70">
-                          {copiedId === `phone-${b.id}` ? `✓ ${t('bookings.copied')}` : '📋'}
+                          {copiedId === `phone-${b.id}` ? t('bookings.copied') : ''}
                         </span>
                       </button>
                     )}
 
                     <span className="rounded-md bg-cream px-2.5 py-1 text-small font-medium border border-ink-10">
-                      🗓️ {formatDateTime(b.date)}
+                      {formatDateTime(b.date)}
                     </span>
 
                     <span className="rounded-md bg-cream px-2.5 py-1 text-small font-medium border border-ink-10">
-                      ⏱️ {t('bookings.minutes', { count: b.duration })}
+                      {t('bookings.minutes', { count: b.duration })}
                     </span>
                   </div>
 
@@ -307,9 +307,6 @@ export function LiveBookingsList({
                               : 'border-ink-20 bg-cream text-navy-deep hover:bg-cream-card hover:border-navy-deep'
                           }`}
                         >
-                          {st === 'CONFIRMED' && '✓ '}
-                          {st === 'COMPLETED' && '⭐ '}
-                          {st === 'CANCELLED' && '✕ '}
                           {t(`statuses.${st}`)}
                         </button>
                       ))}

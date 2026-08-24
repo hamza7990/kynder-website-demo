@@ -212,7 +212,7 @@ export default async function AdminTopicsPage() {
 
                       <div className="flex justify-end pt-2">
                         <Button type="submit" variant="ghost" size="sm">
-                          💾 {t('common.save')}
+                          {t('common.save')}
                         </Button>
                       </div>
                     </form>

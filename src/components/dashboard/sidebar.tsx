@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn';
 import { logoutAction } from '@/lib/actions/auth';
 import { useT } from '@/i18n/client';
 import type { SessionUser } from '@/lib/auth';
+import { DashIcon, type DashIconName } from './dash-icon';
 
 interface SidebarProps {
   user: SessionUser;
@@ -16,21 +17,21 @@ export function Sidebar({ user }: SidebarProps) {
   const t = useT();
   const isAdmin = user.role === 'ADMIN';
 
-  const adminNav = [
-    { label: t('sidebar.nav.overview'), href: '/admin', icon: '📊' },
-    { label: t('sidebar.nav.coaches'), href: '/admin/coaches', icon: '👥' },
-    { label: t('sidebar.nav.bookings'), href: '/admin/bookings', icon: '📅' },
-    { label: t('sidebar.nav.messages'), href: '/admin/messages', icon: '✉️' },
-    { label: t('sidebar.nav.content'), href: '/admin/content', icon: '🏠' },
-    { label: t('sidebar.nav.questions'), href: '/admin/questions', icon: '❓' },
-    { label: t('sidebar.nav.topics'), href: '/admin/topics', icon: '🏷️' },
-    { label: t('sidebar.nav.about'), href: '/admin/about', icon: '👩‍💼' },
-    { label: t('sidebar.nav.settings'), href: '/admin/settings', icon: '⚙️' },
+  const adminNav: { label: string; href: string; icon: DashIconName }[] = [
+    { label: t('sidebar.nav.overview'), href: '/admin', icon: 'overview' },
+    { label: t('sidebar.nav.coaches'), href: '/admin/coaches', icon: 'coaches' },
+    { label: t('sidebar.nav.bookings'), href: '/admin/bookings', icon: 'bookings' },
+    { label: t('sidebar.nav.messages'), href: '/admin/messages', icon: 'messages' },
+    { label: t('sidebar.nav.content'), href: '/admin/content', icon: 'content' },
+    { label: t('sidebar.nav.questions'), href: '/admin/questions', icon: 'questions' },
+    { label: t('sidebar.nav.topics'), href: '/admin/topics', icon: 'topics' },
+    { label: t('sidebar.nav.about'), href: '/admin/about', icon: 'founders' },
+    { label: t('sidebar.nav.settings'), href: '/admin/settings', icon: 'settings' },
   ];
 
-  const coachNav = [
-    { label: t('sidebar.nav.myBookings'), href: '/coach', icon: '📅' },
-    { label: t('sidebar.nav.myProfile'), href: '/coach/profile', icon: '👤' },
+  const coachNav: { label: string; href: string; icon: DashIconName }[] = [
+    { label: t('sidebar.nav.myBookings'), href: '/coach', icon: 'bookings' },
+    { label: t('sidebar.nav.myProfile'), href: '/coach/profile', icon: 'profile' },
   ];
 
   const links = isAdmin ? adminNav : coachNav;
@@ -43,7 +44,7 @@ export function Sidebar({ user }: SidebarProps) {
           KYNDER
         </Link>
         <span className="rounded-full bg-navy-deep px-2.5 py-0.5 text-small font-semibold text-cream uppercase tracking-wider">
-          {isAdmin ? `👑 ${t('sidebar.adminBadge')}` : `🧑‍💼 ${t('sidebar.coachBadge')}`}
+          {isAdmin ? t('sidebar.adminBadge') : t('sidebar.coachBadge')}
         </span>
       </div>
 
@@ -87,7 +88,7 @@ export function Sidebar({ user }: SidebarProps) {
                   : 'text-ink-80 hover:bg-cream-card hover:text-navy-deep'
               )}
             >
-              <span className="text-base">{item.icon}</span>
+              <DashIcon name={item.icon} className="h-5 w-5 shrink-0" />
               <span className="truncate">{item.label}</span>
             </Link>
           );
@@ -101,7 +102,7 @@ export function Sidebar({ user }: SidebarProps) {
           target="_blank"
           className="flex items-center gap-2.5 rounded-lg px-3.5 py-2 text-small text-ink-70 hover:bg-cream-card hover:text-navy-deep transition-colors"
         >
-          <span>🌐</span>
+          <DashIcon name="website" className="h-4 w-4 shrink-0" />
           <span>{t('sidebar.openWebsite')}</span>
         </Link>
 
@@ -114,7 +115,7 @@ export function Sidebar({ user }: SidebarProps) {
             type="submit"
             className="flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2 text-small font-semibold text-terracotta-text hover:bg-cream-card transition-colors"
           >
-            <span>🚪</span>
+            <DashIcon name="signout" className="h-4 w-4 shrink-0" />
             <span>{t('sidebar.signOut')}</span>
           </button>
         </form>

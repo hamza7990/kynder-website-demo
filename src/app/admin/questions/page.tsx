@@ -236,7 +236,7 @@ export default async function AdminQuestionsPage() {
 
                   <div className="flex justify-end pt-2">
                     <Button type="submit" variant="ghost" size="sm">
-                      💾 {t('questions.saveTo', { no: q.no })}
+                      {t('questions.saveTo', { no: q.no })}
                     </Button>
                   </div>
                 </form>
