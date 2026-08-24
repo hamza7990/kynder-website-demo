@@ -26,16 +26,19 @@ export async function getFounders() {
 export async function updateFounderProfileAction(id: string, formData: FormData) {
   await requireAuth('ADMIN');
 
-  const name = formData.get('name')?.toString().trim();
-  const title = formData.get('title')?.toString().trim();
-  const titleAr = formData.get('titleAr')?.toString().trim();
-  const bio = formData.get('bio')?.toString().trim();
-  const bioAr = formData.get('bioAr')?.toString().trim();
-  const avatar = formData.get('avatar')?.toString().trim() || null;
-  const publishedRaw = formData.get('published')?.toString();
+  // Guard against File entries so we never stringify an object.
+  const str = (v: FormDataEntryValue | null): string => (typeof v === 'string' ? v.trim() : '');
+
+  const name = str(formData.get('name'));
+  const title = str(formData.get('title'));
+  const titleAr = str(formData.get('titleAr'));
+  const bio = str(formData.get('bio'));
+  const bioAr = str(formData.get('bioAr'));
+  const avatar = str(formData.get('avatar')) || null;
+  const publishedRaw = str(formData.get('published'));
   const published = publishedRaw === 'on' || publishedRaw === 'true';
-  const orderRaw = formData.get('displayOrder')?.toString().trim();
-  const displayOrder = orderRaw && /^-?\d+$/.test(orderRaw) ? parseInt(orderRaw, 10) : 0;
+  const orderRaw = str(formData.get('displayOrder'));
+  const displayOrder = /^-?\d+$/.test(orderRaw) ? parseInt(orderRaw, 10) : 0;
 
   if (!name) return { error: 'Name is required.' };
 
