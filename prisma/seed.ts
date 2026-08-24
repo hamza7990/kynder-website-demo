@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { questions } from '../src/data/questions';
 import { topics } from '../src/data/topics';
-import { about } from '../src/data/about';
+import { about, aboutAr } from '../src/data/about';
 
 const prisma = new PrismaClient();
 
@@ -17,8 +17,10 @@ function normalizeLocale(raw: string | undefined, fallback: 'en' | 'ar'): 'en' |
 type AdminProfile = {
   name: string;
   title?: string | null;
+  titleAr?: string | null;
   avatar?: string | null;
   bio?: string | null;
+  bioAr?: string | null;
   specialties?: string | null;
 };
 
@@ -63,7 +65,16 @@ async function ensureAdmin(
     // specialties), locale, published state, display order and password are
     // ADMIN-OWNED after creation — a founder edits them in the dashboard, and a
     // re-seed must never clobber those edits.
-    await prisma.user.update({ where: { email }, data: { role: 'ADMIN', isActive: true } });
+    // EXCEPT: Backfill titleAr/bioAr if they are currently null, since A3 just added them.
+    await prisma.user.update({ 
+      where: { email }, 
+      data: { 
+        role: 'ADMIN', 
+        isActive: true,
+        ...(existing.titleAr === null && profile.titleAr ? { titleAr: profile.titleAr } : {}),
+        ...(existing.bioAr === null && profile.bioAr ? { bioAr: profile.bioAr } : {})
+      } 
+    });
     console.log(`  - ${label} ${email}: already existed — access ensured; profile left for the admin to own.`);
     return;
   }
@@ -98,8 +109,10 @@ async function main() {
   const founderProfile: AdminProfile = {
     name: 'Dr. Shereen Williams',
     title: about.intro,
+    titleAr: aboutAr.intro,
     avatar: about.portrait,
     bio: `${about.bio}\n\n${about.credentials}`,
+    bioAr: `${aboutAr.bio}\n\n${aboutAr.credentials}`,
     specialties: 'having-hard-conversations,executive-presence,leading-through-change,cross-cultural-leadership',
   };
   // Interface-language defaults (only applied on first CREATE — see ensureAdmin).
@@ -125,7 +138,7 @@ async function main() {
   await ensureAdmin(
     process.env.ADMIN2_EMAIL,
     process.env.ADMIN2_PASSWORD,
-    { name: admin2Name, title: null, avatar: null, bio: null, specialties: null },
+    { name: admin2Name, title: null, titleAr: null, avatar: null, bio: null, bioAr: null, specialties: null },
     {
       required: false,
       label: 'second admin',
