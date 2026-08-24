@@ -276,6 +276,24 @@ export const closingCta = "Book a Session to Talk It Through";
 /** Label above the 5 steps in the open state of a question. */
 export const stepsLabel = "5 steps you can take now";
 
+/**
+ * Arabic for the /questions page chrome (A3 DRAFT — awaiting owner approval).
+ * The heading matches the home preview heading for consistency. `countOther` is
+ * used as `${n} ${countOther}` in the screen-reader result count.
+ */
+export const questionsPageAr = {
+  heading: "أسئلة القيادة العشرة",
+  closingLine:
+    "اجلس مع سؤالٍ واحد كل أسبوع. وإن فتح لك سؤالٌ أكثر ممّا توقّعت، فهو غالبًا السؤال الجدير بأن تحمله إلى جلسة.",
+  closingCta: "احجز جلسة لنتحدّث في الأمر",
+  stepsLabel: "خمس خطوات يمكنك اتّخاذها الآن",
+  filterAll: "الكل",
+  filterAria: "تصفية الأسئلة حسب الركيزة",
+  noMatch: "لا توجد أسئلة تطابق هذه التصفية.",
+  countOne: "سؤال واحد معروض",
+  countOther: "أسئلة معروضة",
+} as const;
+
 /** Filter row order, if the pillar filter is built. "All" is prepended in the UI. */
 export const pillars: Pillar[] = [
   "COURAGE",

@@ -1,6 +1,8 @@
 import { Badge } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import { stepsLabel, type Question } from '@/data/questions';
+import { pillarLabel, questionsPageAr, stepsLabel, type Question } from '@/data/questions';
+import type { Locale } from '@/i18n/config';
+import { pa } from '@/lib/i18n/pick-ar';
 import { PillarFigure } from './pillar-figure';
 
 export interface QuestionItemProps {
@@ -8,6 +10,7 @@ export interface QuestionItemProps {
   open: boolean;
   onToggle: (no: string) => void;
   onTriggerKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
+  locale?: Locale;
 }
 
 /**
@@ -18,7 +21,7 @@ export interface QuestionItemProps {
  * labelled by the trigger, height-animated via grid-template-rows 0fr->1fr, and
  * `inert` while closed so it is out of tab order and the a11y tree.
  */
-export function QuestionItem({ question, open, onToggle, onTriggerKeyDown }: QuestionItemProps) {
+export function QuestionItem({ question, open, onToggle, onTriggerKeyDown, locale = 'en' }: QuestionItemProps) {
   const { no, question: text, pillar, steps } = question;
   const triggerId = `q-trigger-${no}`;
   const panelId = `q-panel-${no}`;
@@ -47,7 +50,7 @@ export function QuestionItem({ question, open, onToggle, onTriggerKeyDown }: Que
           <span className="font-display text-h3 leading-none text-terracotta-text">{no}</span>
           <span className="flex flex-1 flex-col items-start gap-3">
             <span className="font-display text-h4 text-navy-deep">{text}</span>
-            <Badge variant="terracotta">{pillar}</Badge>
+            <Badge variant="terracotta">{pillarLabel(locale, pillar)}</Badge>
           </span>
           <svg
             aria-hidden="true"
@@ -79,7 +82,7 @@ export function QuestionItem({ question, open, onToggle, onTriggerKeyDown }: Que
           {open ? <PillarFigure pillar={pillar} /> : null}
           <div className="relative z-10 pb-8 ps-11 sm:ps-14">
             <p className="mb-4 font-sans text-small font-semibold uppercase tracking-eyebrow text-navy">
-              {stepsLabel}
+              {pa(locale, questionsPageAr.stepsLabel, stepsLabel)}
             </p>
             <ol className="flex flex-col gap-4 border-s-2 border-terracotta-soft ps-6">
               {steps.map((step, i) => (

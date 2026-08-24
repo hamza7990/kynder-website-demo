@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
 import { track } from '@/lib/analytics';
-import { pillars, questions as staticQuestions, type Question } from '@/data/questions';
+import { pillars, questions as staticQuestions, questionsPageAr, type Question } from '@/data/questions';
+import type { Locale } from '@/i18n/config';
+import { pa } from '@/lib/i18n/pick-ar';
 import { PillarFilter, type PillarFilterValue } from './pillar-filter';
 import { QuestionItem } from './question-item';
 
@@ -19,8 +21,10 @@ const HEADER_OFFSET = 112;
  */
 export function QuestionsExperience({
   questions = staticQuestions,
+  locale = 'en',
 }: {
   questions?: Question[];
+  locale?: Locale;
 }) {
   const [openNo, setOpenNo] = useState<string | null>(null);
   const [filter, setFilter] = useState<PillarFilterValue>('ALL');
@@ -99,16 +103,22 @@ export function QuestionsExperience({
 
   return (
     <div>
-      <PillarFilter pillars={pillars} active={filter} onChange={changeFilter} />
+      <PillarFilter pillars={pillars} active={filter} onChange={changeFilter} locale={locale} />
 
       {/* Result count announced to screen readers when the filter changes. */}
       <p className="sr-only" role="status" aria-live="polite">
-        {visible.length === 1 ? '1 question shown' : `${visible.length} questions shown`}
+        {visible.length === 1
+          ? locale === 'ar'
+            ? questionsPageAr.countOne
+            : '1 question shown'
+          : locale === 'ar'
+            ? `${visible.length} ${questionsPageAr.countOther}`
+            : `${visible.length} questions shown`}
       </p>
 
       <div ref={listRef} className="mt-10 border-t border-ink-10">
         {visible.length === 0 ? (
-          <p className="py-12 text-body text-ink-70">No questions match this filter.</p>
+          <p className="py-12 text-body text-ink-70">{pa(locale, questionsPageAr.noMatch, 'No questions match this filter.')}</p>
         ) : (
           visible.map((q) => (
             <QuestionItem
@@ -117,6 +127,7 @@ export function QuestionsExperience({
               open={openNo === q.no}
               onToggle={toggle}
               onTriggerKeyDown={onTriggerKeyDown}
+              locale={locale}
             />
           ))
         )}
