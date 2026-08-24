@@ -32,12 +32,11 @@ established.
 |---|---|---|
 | 1 | 10 questions + 50 steps | **DONE** — `src/data/questions.ts` `questionAr`/`stepsAr`; DB verified 10/10; review doc `docs/AR-REVIEW-QUESTIONS.md`. Commit `57e47b6`. |
 | 2 | 15 topics (title+blurb) | **DONE** — `src/data/topics.ts` `titleAr`/`blurbAr`; DB verified 15/15; review doc `docs/AR-REVIEW-TOPICS.md`. Commit `ea3d9cb`. |
-| 3 | Page copy + metadata | **NOT STARTED** — the largest batch; plan below. |
+| 3 | Page copy + metadata | **DONE** — `src/data/*` static data fields, threaded `locale` to pages/components. Review doc `docs/AR-REVIEW-MARKETING.md`. |
 | 4 | Forms, validation, empty/error states | **Already delivered** — the public i18n dict `src/i18n/public/ar.json` is fully translated (nav/footer/menu/newsletter/contactForm/bookForm/booking/notFound). Should be re-checked as draft-marked. |
 | 5 | Admin interface | **Already delivered** — `src/i18n/ar.json` is 356/356 leaves translated (the only 3 English-looking values are example email/slug placeholders that must stay literal). |
 
-So the remaining substantive work is **Batch 3**, plus lifting the DRAFT flag once
-the owner approves (batches 1–2 review docs are ready for them now).
+So the remaining substantive work is lifting the DRAFT flag once the owner approves (batches 1–3 review docs are ready for them now).
 
 ## Batch 3 — exact execution plan
 

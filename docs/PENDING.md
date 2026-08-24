@@ -126,7 +126,7 @@ conventional neutral default), applied consistently.
 |---|---|---|---|
 | 1 | The 10 questions + their 50 steps | `docs/AR-REVIEW-QUESTIONS.md` (with back-translations) | **Draft — please review** |
 | 2 | The 15 coaching topics | `docs/AR-REVIEW-TOPICS.md` (with back-translations) | **Draft — please review** |
-| 3 | Page copy + search/social descriptions | (to follow) | Not started |
+| 3 | Page copy + search/social descriptions | `docs/AR-REVIEW-MARKETING.md` (with back-translations) | **Draft — please review** |
 | 4 | Forms, validation, empty/error states | (to follow) | Not started |
 | 5 | Admin interface | (to follow) | Not started |
 
