@@ -15,7 +15,17 @@ import { moreLine, poolLine, topicLine, topics, trustMarkers } from '../topics';
 
 describe('leadership questions — verbatim', () => {
   it('all 10 questions and 50 steps are unchanged', () => {
-    expect(questions).toMatchInlineSnapshot(`
+    // Snapshot the ENGLISH projection only. A3 added `questionAr`/`stepsAr` DRAFT
+    // fields to each object; the English-verbatim contract must be independent of
+    // them, so we assert exactly the English-bearing keys. This inline snapshot is
+    // unchanged from before A3 — proof the English copy was not touched.
+    const english = questions.map((q) => ({
+      no: q.no,
+      pillar: q.pillar,
+      question: q.question,
+      steps: q.steps,
+    }));
+    expect(english).toMatchInlineSnapshot(`
       [
         {
           "no": "01",

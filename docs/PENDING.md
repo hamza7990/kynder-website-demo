@@ -40,8 +40,9 @@ be published; the rest can follow shortly after.
 
 ## 3. Leadership Questions page
 
-Nothing needed — all ten questions and their steps are live exactly as you wrote
-them.
+Nothing needed in **English** — all ten questions and their steps are live exactly
+as you wrote them. The **Arabic** translation of this page is a draft awaiting your
+sign-off; see section 11.
 
 ## 4. Coaching Topics page
 
@@ -107,6 +108,31 @@ brief (no new claims). They are live, but please read and adjust:
   pages that appears in Google results and social shares.
 - **The "page not found" (404) page** wording.
 - **The share-preview image** tagline ("Kind leadership is strong leadership").
+
+## 11. Arabic translation (DRAFT — awaiting your approval)
+
+The Arabic site (`/ar`) is being translated in batches. **Every Arabic line is a
+draft** — it is live on the Arabic pages so you can see it in context, but none of
+it is approved. Your English copy is untouched throughout. Nothing here blocks the
+English launch; the Arabic simply falls back to English anywhere a draft is not yet
+approved, so the site is never half-translated on screen.
+
+Register and terminology follow `docs/GLOSSARY-AR.md` and the sample you approved in
+`docs/A1-BILINGUAL-SPIKE.md`. **Gender of address:** masculine-generic (the
+conventional neutral default), applied consistently.
+
+| Batch | What it covers | Review document | Status |
+|---|---|---|---|
+| 1 | The 10 questions + their 50 steps | `docs/AR-REVIEW-QUESTIONS.md` (with back-translations) | **Draft — please review** |
+| 2 | The 15 coaching topics | (to follow) | Not started |
+| 3 | Page copy + search/social descriptions | (to follow) | Not started |
+| 4 | Forms, validation, empty/error states | (to follow) | Not started |
+| 5 | Admin interface | (to follow) | Not started |
+
+**How to review Batch 1:** open `docs/AR-REVIEW-QUESTIONS.md`. Each line shows your
+English, the Arabic draft, and a literal back-translation so you can check the
+meaning without a translator. Approve as-is, edit, or reject line by line. Once you
+approve, we lift the draft flag.
 
 ---
 

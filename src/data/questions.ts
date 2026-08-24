@@ -7,6 +7,13 @@
  * Punctuation is character-for-character as authored: straight apostrophes (U+0027),
  * straight double quotes (U+0022), em dashes (U+2014). Do not let an editor or
  * formatter "smarten" these into curly quotes — the snapshot test compares exactly.
+ *
+ * ARABIC (A3): `questionAr`/`stepsAr` are transcreations, DRAFT and awaiting owner
+ * approval (see docs/PENDING.md). Q01/Q04/Q09 are the owner-reviewed A1 sample,
+ * lifted verbatim; the rest follow the same voice — contemporary MSA, warm/plain/
+ * confident, masculine-generic imperative address (the neutral default the A1
+ * sample established), per docs/GLOSSARY-AR.md. The English above every Arabic
+ * line is verbatim and unchanged.
  */
 
 export type Pillar =
@@ -24,8 +31,8 @@ export type Question = {
   pillar: Pillar;
   steps: [string, string, string, string, string];
   /**
-   * A2 Slice 6 — parallel Arabic content. Absent in A2 (no Arabic authored yet;
-   * that is A3). When present, the resolver prefers it under the `ar` locale and
+   * A2 Slice 6 — parallel Arabic content. Authored in A3 (DRAFT, awaiting owner
+   * approval). When present, the resolver prefers it under the `ar` locale and
    * falls back to the English `question`/`steps` otherwise — never a blank render.
    */
   questionAr?: string;
@@ -48,6 +55,16 @@ export const questions: Question[] = [
       "Choose one sentence you could open with — nothing else, just the opener.",
       "Put a date on your calendar this week to have it.",
     ],
+    // Arabic (A3) — DRAFT awaiting owner approval. See docs/PENDING.md.
+    questionAr:
+      "ما الحديث الذي ظللتُ أتجنّبه — وما الذي أخشى أن يحدث إن أجريتُه؟",
+    stepsAr: [
+      "سمِّ هذا الحديث بصوتٍ مسموع، أو اكتُبه — فالتجنّب المبهم يزدهر ما دام بلا اسم.",
+      "اكتُب بالتحديد ما الذي تخشى حدوثه إن أجريتَه.",
+      "اسأل نفسك: ماذا يحدث إن تجنّبتَه شهرًا آخر؟",
+      "اختَر جملةً واحدة تفتتح بها الحديث — لا أكثر، مجرّد بداية.",
+      "حدِّد له موعدًا في جدولك هذا الأسبوع.",
+    ],
   },
   {
     no: "02",
@@ -61,6 +78,15 @@ export const questions: Question[] = [
       "Notice if your body tenses when challenged — that's often the tell.",
       "Afterwards, ask yourself honestly: did I actually change my mind about anything?",
     ],
+    questionAr:
+      "حين يعترض عليّ أحدهم، هل أُنصت فعلًا — أم أنّني أنتظر دوري في الردّ فحسب؟",
+    stepsAr: [
+      "في المرّة القادمة التي يخالفك فيها أحد، عُدَّ إلى ثلاثة قبل أن تردّ.",
+      "أعِد ما قاله بكلماتك أنت قبل أن تجيب.",
+      "اطرح سؤال متابعةٍ واحدًا صادقًا، بدل أن تدافع عن موقفك.",
+      "انتبه إن كان جسدك يتوتّر حين تُواجَه بالاعتراض — فذلك غالبًا هو العلامة.",
+      "بعدها، اسأل نفسك بصدق: هل غيّرتُ رأيي فعلًا في أيّ شيء؟",
+    ],
   },
   {
     no: "03",
@@ -72,6 +98,14 @@ export const questions: Question[] = [
       "Ask them directly: \"What haven't you told me that I should know?\"",
       "In your next meeting, ask a direct question to someone who usually stays quiet.",
       "Notice if the same people dominate every conversation — and interrupt the pattern.",
+    ],
+    questionAr: "مَن في فريقي أقلُّ مَن أسمع صوته، ولماذا؟",
+    stepsAr: [
+      "اكتُب أسماء فريقك، وأشِّر إلى مَن تكلّم فعلًا في اجتماعاتك الثلاثة الأخيرة.",
+      "رتِّب لقاءً فرديًّا مع أكثرهم صمتًا هذا الأسبوع.",
+      "اسأله مباشرةً: «ما الذي لم تُخبرني به وكان ينبغي أن أعرفه؟»",
+      "في اجتماعك القادم، وجِّه سؤالًا صريحًا إلى شخصٍ اعتاد أن يلزم الصمت.",
+      "انتبه إن كان الأشخاص أنفسهم يهيمنون على كل نقاش — واكسِر هذا النمط.",
     ],
   },
   {
@@ -86,6 +120,15 @@ export const questions: Question[] = [
       "Choose one small, specific behaviour to change this month.",
       "Tell someone what you're working on, so they can hold you to it.",
     ],
+    questionAr:
+      "ما الملاحظة التي تلقّيتُها أكثر من مرّة ولم أتصرّف بشأنها بعد؟",
+    stepsAr: [
+      "اكتُب كل ملاحظةٍ متكرّرة تستطيع تذكّرها.",
+      "اختَر أشدَّها إيلامًا — فهي غالبًا أصدقها.",
+      "اسأل زميلًا واحدًا تثق به: هل كان ليقول الشيء نفسه؟",
+      "اختَر سلوكًا واحدًا صغيرًا ومحدّدًا لتغيّره هذا الشهر.",
+      "أخبِر أحدًا بما تعمل عليه، كي يُذكّرك به ويُحاسبك عليه.",
+    ],
   },
   {
     no: "05",
@@ -98,6 +141,15 @@ export const questions: Question[] = [
       "Notice your own warning signs — short replies, cancelled 1-on-1s, a sharper tone.",
       "Pick one thing you'll do differently next time pressure hits.",
       "Tell your team what you're working on — it invites honesty, not perfection.",
+    ],
+    questionAr:
+      "لو وصف فريقي كيف أكون تحت الضغط، هل سأعرف نفسي في وصفهم؟",
+    stepsAr: [
+      "استرجِع آخر أسبوعٍ مرهقٍ مررتَ به — ماذا فعلتَ فيه فعلًا؟",
+      "اسأل أحد مرؤوسيك المباشرين بصراحة: كيف أبدو تحت الضغط؟",
+      "تنبّه إلى علاماتك التحذيريّة — ردودٌ مقتضبة، لقاءاتٌ فرديّة مُلغاة، نبرةٌ أحدّ.",
+      "اختَر أمرًا واحدًا ستفعله على نحوٍ مختلف حين يشتدّ الضغط في المرّة القادمة.",
+      "أخبِر فريقك بما تعمل عليه — فذلك يدعو إلى الصدق، لا إلى الكمال.",
     ],
   },
   {
@@ -112,6 +164,15 @@ export const questions: Question[] = [
       "Plan to say it early in the conversation, not buried at the end.",
       "Book the conversation before the week is out.",
     ],
+    questionAr:
+      "ما الحقيقة الصعبة الواحدة التي عليّ أن أقولها لأحدهم هذا الأسبوع — وكيف أقولها باحترام؟",
+    stepsAr: [
+      "اكتُب الحقيقة في جملةٍ واحدة واضحة، دون تلطيف.",
+      "افصِل السلوك عن الشخص في صياغتك.",
+      "اختَر مكانًا خاصًّا، لا أمام مجموعة.",
+      "خطِّط لقولها في بداية الحديث، لا أن تدفنها في نهايته.",
+      "حدِّد موعد الحديث قبل انقضاء الأسبوع.",
+    ],
   },
   {
     no: "07",
@@ -124,6 +185,15 @@ export const questions: Question[] = [
       "Pick one behaviour — tone, responsiveness, follow-through — to keep steady this week.",
       "Ask a colleague, honestly, if they'd call you predictable in a good way.",
       "Build one small routine that stays the same no matter what kind of day it is.",
+    ],
+    questionAr:
+      "هل أنا ثابتٌ على حال، أم يضطرّ الناس إلى تخمين أيّ نسخةٍ منّي سيجدون اليوم؟",
+    stepsAr: [
+      "اسأل نفسك بأيّ مزاجٍ دخلتَ اليوم — وهل بدا ذلك للآخرين؟",
+      "انتبه إن كانت معاييرك تتبدّل تبعًا لمدى انشغالك.",
+      "اختَر سلوكًا واحدًا — النبرة، سرعة الاستجابة، إتمام ما تبدأه — لتُبقيه ثابتًا هذا الأسبوع.",
+      "اسأل زميلًا بصراحة: هل يراك ثابتًا يمكن الاعتماد عليه — بالمعنى الحسَن؟",
+      "ابْنِ عادةً صغيرة واحدة تبقى كما هي مهما كان نوع يومك.",
     ],
   },
   {
@@ -138,6 +208,15 @@ export const questions: Question[] = [
       "Decide one thing you'll do differently because of it.",
       "Notice how you talk about your own mistakes in front of your team.",
     ],
+    questionAr:
+      "ما الذي أخطأتُ فيه مؤخّرًا — وهل عاملتُه بوصفه فشلًا، أم بوصفه معلومة؟",
+    stepsAr: [
+      "اكتُب ما حدث فعلًا، دون أن تُصدر حكمًا على نفسك.",
+      "اسأل نفسك ما الذي علّمك إيّاه الخطأ ممّا لم يكن النجاح ليعلّمه.",
+      "قُلْه بصوتٍ مسموع لشخصٍ آخر — فتسميته بصوتٍ عالٍ تُخفّف من ثِقله.",
+      "قرِّر أمرًا واحدًا ستفعله على نحوٍ مختلف بسببه.",
+      "انتبه إلى الطريقة التي تتحدّث بها عن أخطائك أمام فريقك.",
+    ],
   },
   {
     no: "09",
@@ -151,6 +230,15 @@ export const questions: Question[] = [
       "Ask \"what don't I know yet?\" before deciding what it means.",
       "Notice if your first instinct is usually blame — and catch it.",
     ],
+    questionAr:
+      "قبل أن أنفعل بالأخبار السيّئة، هل أتوقّف مدّةً كافية لأفهمها أولًا حقًّا؟",
+    stepsAr: [
+      "تدرَّب على أخذ نفَسٍ كاملٍ واحد قبل أن تردّ على أيّ خبرٍ سيّئ، في كل مرّة.",
+      "اطرح سؤالًا يستوضح الأمر قبل أن تُبدي رأيًا.",
+      "أخِّر أوّل رسالةٍ تردّ بها — بريدًا أو رسالةً نصّية — عشر دقائق.",
+      "اسأل: «ما الذي لا أعرفه بعد؟» قبل أن تقرّر ما معناه.",
+      "انتبه إن كان أوّل ما يتبادر إليك عادةً هو اللوم — وأمسِك بنفسك قبل أن تنساق إليه.",
+    ],
   },
   {
     no: "10",
@@ -163,6 +251,15 @@ export const questions: Question[] = [
       "Say it in person or by name, not folded into a group message.",
       "Do it this week, while it's still relevant.",
       "Make it a habit, not a one-off.",
+    ],
+    questionAr:
+      "مَن في فريقي يحتاج أن يسمع أنّني أرى جهده، لا نتائجه فحسب؟",
+    stepsAr: [
+      "فكِّر في شخصٍ واحد ظلّ جهده دون ذكرٍ في الآونة الأخيرة.",
+      "كن محدَّدًا — سمِّ بالضبط ما رأيته يفعله، لا مجرّد «عملٌ جيّد».",
+      "قُلْه له شخصيًّا أو باسمه، لا مطويًّا داخل رسالةٍ جماعيّة.",
+      "افعل ذلك هذا الأسبوع، ما دام الأمر ما يزال ذا صلة.",
+      "اجعله عادةً، لا حدثًا عابرًا.",
     ],
   },
 ];

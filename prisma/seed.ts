@@ -139,10 +139,11 @@ async function main() {
   // removed — they were invented, not real KYNDER coaches. Do not re-add coach
   // records until the client supplies real coach identities.
 
-  // 2. Seed Questions (upsert by `no` → idempotent). English fields only — the
-  //    `questionAr`/`stepsAr` columns are DELIBERATELY never written here, so a
-  //    re-seed never overwrites an Arabic translation edited in the admin (they
-  //    stay NULL until A3 authors them). No Arabic values are seeded in A2.
+  // 2. Seed Questions (upsert by `no` → idempotent). The English upsert never
+  //    touches the `questionAr`/`stepsAr` columns. A3 authored Arabic DRAFTS in
+  //    src/data; we backfill them ONLY into rows where `questionAr` is still NULL
+  //    (updateMany guard) — so a fresh deploy shows the Arabic on /ar, while any
+  //    translation an admin has since edited/approved is left untouched.
   let qIndex = 0;
   for (const q of questions) {
     await prisma.question.upsert({
@@ -161,6 +162,12 @@ async function main() {
         order: qIndex,
       },
     });
+    if (q.questionAr && q.stepsAr) {
+      await prisma.question.updateMany({
+        where: { no: q.no, questionAr: null },
+        data: { questionAr: q.questionAr, stepsAr: JSON.stringify(q.stepsAr) },
+      });
+    }
     qIndex++;
   }
 
