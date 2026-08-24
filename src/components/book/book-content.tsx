@@ -27,7 +27,7 @@ function NoTopic({ locale }: { locale: Locale }) {
   );
 }
 
-export function BookContent() {
+export function BookContent({ details }: { details?: { label: string; value: string }[] }) {
   const t = usePublicT();
   const params = useSearchParams();
   // Client-side: the URL's own first segment is the source of truth for locale.
@@ -39,6 +39,12 @@ export function BookContent() {
   if (!topic) {
     return <NoTopic locale={locale} />;
   }
+
+  // Fallback if details is not passed (e.g. static rendering)
+  const displayDetails = details ?? book.details.map((d, i) => ({
+    label: pa(locale, bookAr.details[i]?.label, d.label),
+    value: pa(locale, bookAr.details[i]?.value, d.value),
+  }));
 
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr]">
@@ -60,10 +66,10 @@ export function BookContent() {
         </div>
 
         <dl className="flex flex-col gap-5 border-t border-ink-10 pt-6">
-          {book.details.map((detail, i) => (
+          {displayDetails.map((detail) => (
             <div key={detail.label} className="flex flex-col gap-1">
-              <dt className="font-sans text-small font-semibold text-navy-deep">{pa(locale, bookAr.details[i]?.label, detail.label)}</dt>
-              <dd className="text-body text-ink-70">{pa(locale, bookAr.details[i]?.value, detail.value)}</dd>
+              <dt className="font-sans text-small font-semibold text-navy-deep">{detail.label}</dt>
+              <dd className="text-body text-ink-70 whitespace-pre-wrap">{detail.value}</dd>
             </div>
           ))}
         </dl>

@@ -17,6 +17,8 @@ export async function generateMetadata({
   return buildPageMetadata(pageSeo.book, pa(loc, bookAr.heading, book.heading), loc);
 }
 
+import { getBookContent } from '@/lib/content';
+
 export default async function BookPage({
   params,
 }: {
@@ -24,6 +26,7 @@ export default async function BookPage({
 } = {}) {
   const resolved = params ? await params : { locale: 'en' };
   const locale = isLocale(resolved.locale) ? resolved.locale : 'en';
+  const bookContentData = await getBookContent(locale);
   return (
     <section className="py-section-lg">
       <Container>
@@ -33,7 +36,7 @@ export default async function BookPage({
         <div className="mt-12">
           {/* useSearchParams needs a Suspense boundary in the static export. */}
           <Suspense fallback={<div aria-hidden="true" className="min-h-[28rem]" />}>
-            <BookContent />
+            <BookContent details={bookContentData.details} />
           </Suspense>
         </div>
       </Container>

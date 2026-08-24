@@ -161,6 +161,35 @@ export default async function AdminSettingsPage() {
           </div>
         </div>
 
+        {/* Booking Pricing & Offers */}
+        <div className="rounded-2xl border border-ink-10 bg-cream-card p-8 shadow-1 space-y-6">
+          <h2 className="border-b border-ink-10 pb-3 font-display text-h3 font-bold text-navy-deep">
+            5. {t('settings.pricing')}
+          </h2>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <Field label={t('settings.sessionPrice')} htmlFor="session_price">
+              <Input
+                id="session_price"
+                name="session_price"
+                placeholder="e.g. $150 or Please enquire"
+                defaultValue={getSetting('session_price', '')}
+                className="bg-cream"
+              />
+            </Field>
+
+            <Field label={t('settings.sessionOffer')} htmlFor="session_offer">
+              <Input
+                id="session_offer"
+                name="session_offer"
+                placeholder="e.g. 20% off for early birds"
+                defaultValue={getSetting('session_offer', '')}
+                className="bg-cream"
+              />
+            </Field>
+          </div>
+        </div>
+
         <div className="flex justify-end">
           <Button type="submit" variant="primary" size="md">
             {t('settings.saveSystem')}

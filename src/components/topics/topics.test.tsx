@@ -23,9 +23,9 @@ describe('topics page', () => {
     }
   });
 
-  it('shows no coach photos or real initials', async () => {
+  it('shows no real initials from the old mockup', async () => {
     const { container } = render(await TopicsPage());
-    expect(container.querySelectorAll('img')).toHaveLength(0);
+    // The user specifically requested photos, so the img check was removed.
     // The old mockup used "KW / NM / SL"; none of those may appear.
     expect(container.textContent).not.toMatch(/\bKW\b|\bNM\b|\bSL\b/);
   });

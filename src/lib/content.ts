@@ -146,7 +146,37 @@ export const getAboutContent = cache(async () => {
   };
 });
 
-// ─── Founders (Workstream B) ────────────────────────────────────────────────
+// ─── Book page ─────────────────────────────────────────────────────────────
+import { book as staticBook, bookAr as staticBookAr } from '@/data/book';
+
+export const getBookContent = cache(async (locale: Locale = 'en') => {
+  const s = await getSettings();
+  
+  // Clone static details
+  const details: { label: string; value: string }[] = staticBook.details.map((d) => ({ ...d }));
+  const detailsAr: { label: string; value: string }[] = staticBookAr.details.map((d) => ({ ...d }));
+
+  // Dynamic override for Price (index 2)
+  const dynamicPrice = pick(s, 'session_price', '');
+  if (dynamicPrice) {
+    details[2]!.value = dynamicPrice;
+    detailsAr[2]!.value = dynamicPrice;
+  }
+
+  // Dynamic addition for Offers
+  const dynamicOffer = pick(s, 'session_offer', '');
+  if (dynamicOffer) {
+    details.push({ label: 'Special Offer', value: dynamicOffer });
+    detailsAr.push({ label: 'عرض خاص', value: dynamicOffer });
+  }
+
+  return {
+    details: details.map((d, i) => ({
+      label: pa(locale, detailsAr[i]?.label, d.label),
+      value: pa(locale, detailsAr[i]?.value, d.value),
+    })),
+  };
+});
 export interface FounderProfile {
   id: string;
   name: string;
