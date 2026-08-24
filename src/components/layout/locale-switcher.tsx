@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { locales } from '@/i18n/config';
 import { localeFromPathname, switchLocalePath } from '@/lib/i18n/locale-path';
@@ -29,7 +28,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
       {locales.map((loc) => {
         const active = loc === current;
         return (
-          <Link
+          <a
             key={loc}
             href={switchLocalePath(pathname, loc)}
             hrefLang={loc}
@@ -42,7 +41,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
           >
             <span className="sr-only">{NAME[loc]}</span>
             <span aria-hidden="true">{SHORT[loc]}</span>
-          </Link>
+          </a>
         );
       })}
     </div>

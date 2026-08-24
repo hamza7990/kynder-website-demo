@@ -31,7 +31,7 @@ export function Ripples({ className }: { className?: string }) {
             key={i}
             style={a.style}
             className={cn(
-              'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border',
+              'absolute inset-0 m-auto rounded-full border',
               ring.base,
               ring.up,
               ring.color,

@@ -7,6 +7,7 @@ export type NavPhase = 1 | 2;
 
 export interface NavItem {
   label: string;
+  labelAr: string;
   href: string;
   phase: NavPhase;
 }
@@ -16,18 +17,18 @@ export const phase2Enabled = false;
 
 const ALL_NAV_ITEMS: NavItem[] = [
   // Phase 1 — primary navigation
-  { label: 'Leadership Questions', href: '/questions', phase: 1 },
-  { label: 'Coaching Topics', href: '/topics', phase: 1 },
-  { label: 'About', href: '/about', phase: 1 },
-  { label: 'Contact', href: '/contact', phase: 1 },
+  { label: 'Leadership Questions', labelAr: 'أسئلة القيادة', href: '/questions', phase: 1 },
+  { label: 'Coaching Topics', labelAr: 'مواضيع الكوتشنج', href: '/topics', phase: 1 },
+  { label: 'About', labelAr: 'عنّا', href: '/about', phase: 1 },
+  { label: 'Contact', labelAr: 'تواصل معنا', href: '/contact', phase: 1 },
   // Phase 2 (gated)
-  { label: 'Programmes', href: '/programmes', phase: 2 },
-  { label: 'Insights', href: '/insights', phase: 2 },
-  { label: 'Corporate', href: '/corporate', phase: 2 },
+  { label: 'Programmes', labelAr: 'البرامج', href: '/programmes', phase: 2 },
+  { label: 'Insights', labelAr: 'الرؤى', href: '/insights', phase: 2 },
+  { label: 'Corporate', labelAr: 'للشركات', href: '/corporate', phase: 2 },
 ];
 
 /** Persistent primary call-to-action (wordmark handles Home). */
-export const bookingCta = { label: 'Book a 1-on-1 Session', href: '/book' } as const;
+export const bookingCta = { label: 'Book a 1-on-1 Session', labelAr: 'احجز جلسة فردية', href: '/book' } as const;
 
 /** Primary nav items visible given the current phase gate. */
 export const nav: NavItem[] = ALL_NAV_ITEMS.filter(

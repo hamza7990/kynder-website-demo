@@ -5,6 +5,7 @@ import { site as staticSite } from '@/data/site';
 import type { SiteContent } from '@/lib/content';
 import type { Locale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
+import { pa } from '@/lib/i18n/pick-ar';
 import { usePublicT } from '@/i18n/public/client';
 import { NewsletterForm } from './newsletter-form';
 
@@ -66,22 +67,24 @@ export function Footer({ site, locale = 'en' }: { site?: SiteContent; locale?: L
           {/* Brand */}
           <div className="flex flex-col gap-4 lg:col-span-1">
             <span className="font-display text-h3 tracking-[0.04em] text-cream">{name}</span>
-            <p className="max-w-[28ch] text-body text-cream">{tagline}</p>
+            <p className="max-w-[28ch] text-body text-cream">
+              {pa(locale, 'القيادة اللطيفة قيادة قوية.', tagline)}
+            </p>
           </div>
 
           {/* Explore */}
           <nav aria-label="Explore" className="flex flex-col gap-3">
             <ColumnHeading>{t('footer.explore')}</ColumnHeading>
-            <FooterLink href={localeHref(locale, '/questions')}>Leadership Questions</FooterLink>
-            <FooterLink href={localeHref(locale, '/topics')}>Coaching Topics</FooterLink>
-            <FooterLink href={localeHref(locale, '/book')}>Book a Session</FooterLink>
+            <FooterLink href={localeHref(locale, '/questions')}>{pa(locale, 'أسئلة القيادة', 'Leadership Questions')}</FooterLink>
+            <FooterLink href={localeHref(locale, '/topics')}>{pa(locale, 'مواضيع الكوتشنج', 'Coaching Topics')}</FooterLink>
+            <FooterLink href={localeHref(locale, '/book')}>{pa(locale, 'احجز جلسة', 'Book a Session')}</FooterLink>
           </nav>
 
           {/* Connect */}
           <nav aria-label="Connect" className="flex flex-col gap-3">
             <ColumnHeading>{t('footer.connect')}</ColumnHeading>
-            <FooterLink href={localeHref(locale, '/about')}>About</FooterLink>
-            <FooterLink href={localeHref(locale, '/contact')}>Contact</FooterLink>
+            <FooterLink href={localeHref(locale, '/about')}>{pa(locale, 'عنّا', 'About')}</FooterLink>
+            <FooterLink href={localeHref(locale, '/contact')}>{pa(locale, 'تواصل معنا', 'Contact')}</FooterLink>
             <SocialLink label="LinkedIn" href={social.linkedin} />
             <SocialLink label="Instagram" href={social.instagram} />
             <SocialLink label="YouTube" href={social.youtube} />
@@ -105,7 +108,7 @@ export function Footer({ site, locale = 'en' }: { site?: SiteContent; locale?: L
         </div>
 
         <div className="mt-16 flex flex-col gap-2 border-t border-cream/20 pt-8 text-small text-cream xs:flex-row xs:items-center xs:justify-between">
-          <p>{copyright}</p>
+          <p>{pa(locale, '© 2026 KYNDER. جميع الحقوق محفوظة.', copyright)}</p>
           <Link
             href="/login"
             className="text-xs text-cream/70 hover:text-terracotta transition-colors"

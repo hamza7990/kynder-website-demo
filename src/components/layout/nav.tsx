@@ -4,6 +4,8 @@ import { nav } from '@/data/nav';
 import type { Locale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
 
+import { pa } from '@/lib/i18n/pick-ar';
+
 /** Desktop primary navigation (shown from the `md` breakpoint up). */
 export function Nav({ className, locale = 'en' }: { className?: string; locale?: Locale }) {
   return (
@@ -14,7 +16,7 @@ export function Nav({ className, locale = 'en' }: { className?: string; locale?:
           href={localeHref(locale, item.href)}
           className="focus-ring rounded-sm font-sans text-small font-medium text-navy-deep transition-colors duration-fast ease-out hover:text-terracotta"
         >
-          {item.label}
+          {pa(locale, item.labelAr, item.label)}
         </Link>
       ))}
     </nav>

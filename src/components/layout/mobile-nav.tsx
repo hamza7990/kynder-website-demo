@@ -8,6 +8,7 @@ import { cn } from '@/lib/cn';
 import { bookingCta, nav } from '@/data/nav';
 import type { Locale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
+import { pa } from '@/lib/i18n/pick-ar';
 import { usePublicT } from '@/i18n/public/client';
 import { LocaleSwitcher } from './locale-switcher';
 
@@ -156,7 +157,7 @@ export function MobileNav({ className, locale = 'en' }: { className?: string; lo
                 onClick={() => setOpen(false)}
                 className="focus-ring rounded-sm border-b border-ink-10 py-4 font-display text-h4 text-navy-deep transition-colors duration-fast ease-out hover:text-terracotta"
               >
-                {item.label}
+                {pa(locale, item.labelAr, item.label)}
               </Link>
             ))}
           </nav>
