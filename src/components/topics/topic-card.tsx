@@ -8,7 +8,7 @@ function ClusterVisual({ cluster }: { cluster: Cluster }) {
   // Soft, abstract shapes that convey the meaning of the cluster without being literal icons.
   // Using the brand palette (terracotta, gold, navy) with opacity (currentColor).
   switch (cluster) {
-    case 'conversations':
+    case `conversations`:
       // Two overlapping forms (connection)
       return (
         <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-terracotta/40" aria-hidden="true">
@@ -16,7 +16,7 @@ function ClusterVisual({ cluster }: { cluster: Cluster }) {
           <circle cx="15" cy="12" r="6" fill="currentColor" className="opacity-60 mix-blend-multiply" />
         </svg>
       );
-    case 'team-trust':
+    case `team-trust`:
       // Wide containing form (foundation/support)
       return (
         <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-navy-deep/20" aria-hidden="true">
@@ -24,7 +24,7 @@ function ClusterVisual({ cluster }: { cluster: Cluster }) {
           <circle cx="12" cy="12" r="3" fill="currentColor" className="opacity-60" />
         </svg>
       );
-    case 'self':
+    case `self`:
       // Singular centered form (focus/awareness)
       return (
         <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-gold/40" aria-hidden="true">
@@ -32,7 +32,7 @@ function ClusterVisual({ cluster }: { cluster: Cluster }) {
           <circle cx="12" cy="12" r="2" fill="currentColor" />
         </svg>
       );
-    case 'growth':
+    case `growth`:
       // Upward expanding form
       return (
         <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-terracotta/30" aria-hidden="true">
@@ -60,7 +60,7 @@ export function TopicCard({ topic, locale = 'en' }: { topic: Topic; locale?: Loc
       style={{ viewTransitionName: `topic-${topic.slug}` }}
       className={cn(
         'group focus-ring flex h-full flex-col gap-3 rounded-lg border border-cream-card bg-cream p-6',
-        'transition-[transform,border-color,box-shadow,background-color] duration-base ease-out',
+        'transition-[transform,border-color,background-color] duration-base ease-out',
         'hover:border-terracotta/20 hover:shadow-1 hover:bg-white motion-safe:hover:-translate-y-0.5',
       )}
     >
