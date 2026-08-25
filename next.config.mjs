@@ -11,6 +11,7 @@ const nextConfig = {
     // separately with `npm run lint`.
     ignoreDuringBuilds: true,
   },
+  
 };
 
 export default nextConfig;
