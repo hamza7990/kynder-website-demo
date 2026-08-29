@@ -20,8 +20,7 @@ export async function generateMetadata({
   return buildPageMetadata(pageSeo.topics, pa(loc, topicsPageAr.heading, heading), loc);
 }
 
-// Rendered per request so admin edits to topics appear immediately.
-export const dynamic = 'force-dynamic';
+// Static export: prerendered from the shipped seed topics.
 
 export default async function TopicsPage({
   params,

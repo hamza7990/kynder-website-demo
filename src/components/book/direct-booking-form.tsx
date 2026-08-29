@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Field, Input, Textarea } from '@/components/ui';
 import { usePublicT } from '@/i18n/public/client';
-import { createBookingAction } from '@/lib/actions/bookings';
 
 interface DirectBookingFormProps {
   topicSlug: string;
@@ -35,27 +34,10 @@ export function DirectBookingForm({ topicSlug, topicTitle }: DirectBookingFormPr
       return;
     }
 
-    try {
-      const res = await createBookingAction({
-        clientName,
-        clientEmail,
-        clientPhone,
-        topicSlug,
-        topicTitle,
-        date: new Date(dateStr),
-        notes,
-      });
-
-      if (res.success) {
-        router.push('/book/confirmed');
-      } else {
-        setError(t('bookForm.errors.failed'));
-      }
-    } catch {
-      setError(t('bookForm.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
+    // Static demo: no backend to record the booking. We go straight to the
+    // confirmation page so the flow can be reviewed. A real build would create
+    // the booking via a server action before redirecting.
+    router.push('/book/confirmed');
   }
 
   // Get minimum date (tomorrow)

@@ -1,51 +1,25 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
 import { useToast } from '@/components/ui/toast';
 import { EmptyState } from '@/components/art/empty-state';
-import { updateBookingStatusAction, assignCoachAction } from '@/lib/actions/bookings';
+import { useDemoStore } from '@/lib/demo/store';
+import type { BookingStatus } from '@/lib/demo/seed';
 import { useT } from '@/i18n/client';
 import { formatDateTime } from '@/lib/format';
 
-interface BookingItem {
-  id: string;
-  clientName: string;
-  clientEmail: string;
-  clientPhone: string | null;
-  topicSlug: string;
-  topicTitle: string | null;
-  coachId: string | null;
-  coach?: { id: string; name: string; email: string } | null;
-  date: Date | string;
-  duration: number;
-  status: string;
-  notes: string | null;
-}
-
-interface CoachItem {
-  id: string;
-  name: string;
-  role: string;
-}
-
 interface LiveBookingsListProps {
-  initialBookings: BookingItem[];
-  coaches: CoachItem[];
   userRole?: 'ADMIN' | 'COACH';
 }
 
-export function LiveBookingsList({
-  initialBookings,
-  coaches,
-  userRole = 'ADMIN',
-}: LiveBookingsListProps) {
+export function LiveBookingsList({ userRole = 'ADMIN' }: LiveBookingsListProps) {
   const { showToast } = useToast();
   const t = useT();
-  const [bookings, setBookings] = useState(initialBookings);
+  const { bookings, coaches, setBookingStatus, assignCoach } = useDemoStore();
   const [filterStatus, setFilterStatus] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  const isPending = false;
 
   const filtered = bookings.filter((b) => {
     const matchesStatus = filterStatus === 'ALL' || b.status === filterStatus;
@@ -61,55 +35,21 @@ export function LiveBookingsList({
   });
 
   const handleStatusChange = (bookingId: string, newStatus: string) => {
-    startTransition(async () => {
-      try {
-        await updateBookingStatusAction(bookingId, newStatus);
-        setBookings((prev) =>
-          prev.map((b) => (b.id === bookingId ? { ...b, status: newStatus } : b))
-        );
-        showToast({
-          type: 'success',
-          title: t('toast.statusUpdated'),
-          message: t('toast.bookingSetTo', { status: t(`statuses.${newStatus}`) }),
-        });
-      } catch {
-        showToast({
-          type: 'error',
-          title: t('toast.updateFailed'),
-          message: t('toast.couldNotUpdateStatus'),
-        });
-      }
+    setBookingStatus(bookingId, newStatus as BookingStatus);
+    showToast({
+      type: 'success',
+      title: t('toast.statusUpdated'),
+      message: t('toast.bookingSetTo', { status: t(`statuses.${newStatus}`) }),
     });
   };
 
   const handleCoachAssign = (bookingId: string, coachId: string) => {
-    startTransition(async () => {
-      try {
-        await assignCoachAction(bookingId, coachId);
-        const assignedCoach = coaches.find((c) => c.id === coachId) || null;
-        setBookings((prev) =>
-          prev.map((b) =>
-            b.id === bookingId
-              ? {
-                  ...b,
-                  coachId: coachId || null,
-                  coach: assignedCoach ? { id: assignedCoach.id, name: assignedCoach.name, email: '' } : null,
-                }
-              : b
-          )
-        );
-        showToast({
-          type: 'success',
-          title: t('toast.coachAssigned'),
-          message: assignedCoach ? t('toast.assignedTo', { name: assignedCoach.name }) : t('toast.unassigned'),
-        });
-      } catch {
-        showToast({
-          type: 'error',
-          title: t('toast.assignmentFailed'),
-          message: t('toast.couldNotAssign'),
-        });
-      }
+    assignCoach(bookingId, coachId);
+    const assignedCoach = coaches.find((c) => c.id === coachId) || null;
+    showToast({
+      type: 'success',
+      title: t('toast.coachAssigned'),
+      message: assignedCoach ? t('toast.assignedTo', { name: assignedCoach.name }) : t('toast.unassigned'),
     });
   };
 

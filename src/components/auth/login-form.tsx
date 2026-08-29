@@ -1,28 +1,31 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button, Field, Input } from '@/components/ui';
-import { loginAction } from '@/lib/actions/auth';
+import { signInDemo } from '@/lib/demo/auth';
 
 export function LoginForm() {
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    try {
-      const res = await loginAction(formData);
-      if (res?.error) {
-        setError(res.error);
-        setLoading(false);
-      }
-    } catch {
-      // If redirect was called on server, it will throw a NEXT_REDIRECT error which is normal
+    const email = formData.get('email')?.toString() ?? '';
+    const password = formData.get('password')?.toString() ?? '';
+
+    const res = signInDemo(email, password);
+    if (!res.ok) {
+      setError(res.error ?? 'Sign in failed.');
+      setLoading(false);
+      return;
     }
+    router.push('/admin');
   }
 
   return (

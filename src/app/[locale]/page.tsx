@@ -20,12 +20,10 @@ export async function generateMetadata({
   return buildPageMetadata(pageSeo.home, site.name, isLocale(locale) ? locale : 'en');
 }
 
-// Rendered per request so CMS edits appear immediately; content is read from the
-// database (falling back to src/data) via the resolvers in lib/content.
-export const dynamic = 'force-dynamic';
+// Static export: prerendered from the shipped seed copy via lib/content.
 
 // Home is a narrative page of previews, not a catalogue. Copy is resolved from
-// the DB with a static fallback — no copy lives in this file.
+// the seed data — no copy lives in this file.
 export default async function HomePage({
   params,
 }: {

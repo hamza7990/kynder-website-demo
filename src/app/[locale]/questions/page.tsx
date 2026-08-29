@@ -20,8 +20,7 @@ export async function generateMetadata({
   return buildPageMetadata(pageSeo.questions, pa(loc, questionsPageAr.heading, heading), loc);
 }
 
-// Rendered per request so admin edits to questions appear immediately.
-export const dynamic = 'force-dynamic';
+// Static export: prerendered from the shipped seed questions.
 
 export default async function QuestionsPage({
   params,

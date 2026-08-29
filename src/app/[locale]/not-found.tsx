@@ -1,21 +1,14 @@
-import { headers } from 'next/headers';
 import { StateScene } from '@/components/art/state-scene';
 import { getPublicT } from '@/i18n/public/server';
-import { isLocale } from '@/i18n/config';
 import { localeHref } from '@/lib/i18n/locale-path';
 
 /**
- * Locale-aware 404 for the public site (A2 Slice 4, C2 illustrated moment).
- * not-found components do NOT receive route params, so the locale is read from
- * the `x-locale` header the middleware sets from the URL prefix (absent →
- * English). Chrome comes from the public interface dictionary; the destination
- * hrefs are locale-prefixed. Rebuilt around the state-not-found artwork (a
- * figure at a fork where the paths diverge) — the two path choices mirror the
- * two ways out.
+ * Public 404. In the static export there are no request headers and not-found
+ * components receive no route params, so the copy defaults to English; the
+ * destination hrefs are locale-prefixed (English here).
  */
-export default async function LocaleNotFound() {
-  const raw = (await headers()).get('x-locale');
-  const locale = isLocale(raw) ? raw : 'en';
+export default function LocaleNotFound() {
+  const locale = 'en' as const;
   const t = getPublicT(locale);
 
   const links = [

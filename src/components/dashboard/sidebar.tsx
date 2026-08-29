@@ -1,19 +1,27 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/cn';
-import { logoutAction } from '@/lib/actions/auth';
+import { signOutDemo } from '@/lib/demo/auth';
 import { useT } from '@/i18n/client';
-import type { SessionUser } from '@/lib/auth';
 import { DashIcon, type DashIconName } from './dash-icon';
 
+interface SidebarUser {
+  name: string;
+  email: string;
+  role: 'ADMIN' | 'COACH';
+  title?: string | null;
+  avatar?: string | null;
+}
+
 interface SidebarProps {
-  user: SessionUser;
+  user: SidebarUser;
 }
 
 export function Sidebar({ user }: SidebarProps) {
   const pathname = usePathname() ?? '';
+  const router = useRouter();
   const t = useT();
   const isAdmin = user.role === 'ADMIN';
 
@@ -106,19 +114,17 @@ export function Sidebar({ user }: SidebarProps) {
           <span>{t('sidebar.openWebsite')}</span>
         </Link>
 
-        <form
-          action={async () => {
-            await logoutAction();
+        <button
+          type="button"
+          onClick={() => {
+            signOutDemo();
+            router.push('/login');
           }}
+          className="flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2 text-small font-semibold text-terracotta-text hover:bg-cream-card transition-colors"
         >
-          <button
-            type="submit"
-            className="flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2 text-small font-semibold text-terracotta-text hover:bg-cream-card transition-colors"
-          >
-            <DashIcon name="signout" className="h-4 w-4 shrink-0" />
-            <span>{t('sidebar.signOut')}</span>
-          </button>
-        </form>
+          <DashIcon name="signout" className="h-4 w-4 shrink-0" />
+          <span>{t('sidebar.signOut')}</span>
+        </button>
       </div>
     </aside>
   );

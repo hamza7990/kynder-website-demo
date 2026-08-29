@@ -1,37 +1,27 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useToast } from '@/components/ui/toast';
 import { useT } from '@/i18n/client';
 import { Button } from '@/components/ui';
-import { updateLocaleAction } from '@/lib/actions/auth';
+import { setAdminLocale } from '@/lib/demo/auth';
 import type { Locale } from '@/i18n/config';
 
 /**
- * Per-admin interface-language control. Writes the choice to the user record
- * (via updateLocaleAction) so it follows the account across devices/sessions,
- * then refreshes so the dashboard re-renders in the new language and direction.
+ * Per-admin interface-language control (static demo). Persists the choice to
+ * localStorage and reloads so the dashboard layout re-reads it and applies
+ * dir/lang + the Arabic font across the dashboard.
  */
 export function LanguageSwitcher({ currentLocale }: { currentLocale: Locale }) {
   const t = useT();
-  const router = useRouter();
   const { showToast } = useToast();
   const [selected, setSelected] = useState<Locale>(currentLocale);
-  const [isPending, startTransition] = useTransition();
+  const isPending = false;
 
   const save = () => {
-    startTransition(async () => {
-      const res = await updateLocaleAction(selected);
-      if (res.error) {
-        showToast({ type: 'error', title: t('toast.error'), message: res.error });
-        return;
-      }
-      showToast({ type: 'success', title: t('toast.success'), message: t('profile.languageSaved') });
-      // Re-run the server layout so it reads the new locale cookie and applies
-      // dir/lang + the Arabic font across the dashboard.
-      router.refresh();
-    });
+    setAdminLocale(selected);
+    showToast({ type: 'success', title: t('toast.success'), message: t('profile.languageSaved') });
+    if (typeof window !== 'undefined') window.location.reload();
   };
 
   return (

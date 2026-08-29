@@ -80,7 +80,9 @@ export function ImageUpload({ name, defaultValue = '', aspectClass = 'aspect-[4/
   };
 
   const upload = async (file: File) => {
-    // Fast client-side pre-check (the server re-validates authoritatively).
+    // Static demo: there is no upload endpoint. We validate the file client-side
+    // and store it as an inline data URL so the preview persists in the form for
+    // this session (a real backend would upload and store a hosted URL instead).
     if (!ALLOWED_TYPES.includes(file.type)) {
       setError(t('imageUpload.err.bad_type'));
       setStatus('error');
@@ -92,61 +94,28 @@ export function ImageUpload({ name, defaultValue = '', aspectClass = 'aspect-[4/
       return;
     }
 
-    // Local preview while the upload runs.
     clearObjectUrl();
-    const localUrl = URL.createObjectURL(file);
-    objectUrlRef.current = localUrl;
-    setPreview(localUrl);
     setError(null);
     setStatus('uploading');
-    setProgress(0);
+    setProgress(60);
 
-    const payload = await shrinkForTransport(file);
-    const body = new FormData();
-    body.append('file', payload, file.name);
-
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/api/admin/upload');
-
-    xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 100));
-    };
-
-    xhr.onload = () => {
-      let data: { url?: string; code?: string } = {};
-      try {
-        const parsed: unknown = JSON.parse(xhr.responseText);
-        if (parsed && typeof parsed === 'object') data = parsed;
-      } catch {
-        /* fall through to failure handling */
-      }
-
-      if (xhr.status >= 200 && xhr.status < 300 && data.url) {
-        // Success — commit the returned URL as both the shown and submitted value.
-        clearObjectUrl();
-        setValue(data.url);
-        setPreview(data.url);
-        setStatus('idle');
-        setProgress(100);
-        return;
-      }
-
-      // Failure — surface a localised message and KEEP the previously saved value.
-      const code = data.code && data.code in errorKeys ? data.code : 'upload_failed';
-      setError(t(`imageUpload.err.${code}`));
+    try {
+      const blob = await shrinkForTransport(file);
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error('read failed'));
+        reader.readAsDataURL(blob);
+      });
+      setValue(dataUrl);
+      setPreview(dataUrl);
+      setStatus('idle');
+      setProgress(100);
+    } catch {
+      setError(t('imageUpload.err.upload_failed'));
       setStatus('error');
-      clearObjectUrl();
       setPreview(value);
-    };
-
-    xhr.onerror = () => {
-      setError(t('imageUpload.err.network'));
-      setStatus('error');
-      clearObjectUrl();
-      setPreview(value);
-    };
-
-    xhr.send(body);
+    }
   };
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {

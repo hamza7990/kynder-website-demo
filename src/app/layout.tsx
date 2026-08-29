@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { headers } from 'next/headers';
 import { Inter, Lora, IBM_Plex_Sans_Arabic, Markazi_Text, Noto_Sans_Arabic } from 'next/font/google';
 import '@/styles/globals.css';
 import { Analytics } from '@/components/analytics/analytics';
 import { AppShell } from '@/components/layout/app-shell';
 import { ViewTransitions } from '@/components/layout/view-transitions';
+import { LocaleHtmlSync } from '@/components/layout/locale-html-sync';
 import { site } from '@/data/site';
 import { pageSeo, ogImage } from '@/data/seo';
 import { getSiteContent } from '@/lib/content';
-import { dirFor, isLocale } from '@/i18n/config';
 import { getPublicDictionary } from '@/i18n/public/config';
 
 const lora = Lora({
@@ -91,26 +90,23 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // Public locale drives <html lang/dir>. The middleware derives it from the URL
-  // prefix (/en, /ar) and passes it as `x-locale`; a nested layout can't set
-  // <html>. Absent header (admin/coach/login, or non-request contexts) → English,
-  // so the public site never inherits an admin's Arabic session. See
-  // layout.i18n-isolation.test.tsx.
-  const rawLocale = (await headers()).get('x-locale');
-  const locale = isLocale(rawLocale) ? rawLocale : 'en';
-  const dir = dirFor(locale);
+  // Static export: no request headers, so <html> renders with the English/LTR
+  // default at build time. `LocaleHtmlSync` (client) corrects lang/dir from the
+  // URL locale on the public site — /ar/… becomes RTL after hydration. The
+  // dashboard manages its own dir on an inner wrapper.
+  const locale = 'en' as const;
 
-  // Header/Footer copy is read from the DB (falling back to static site data).
+  // Header/Footer copy comes from the shipped seed data (src/data) — no database.
   const siteContent = await getSiteContent();
-  // Public interface dictionary for the active locale (chrome only; A2).
   const publicDict = getPublicDictionary(locale);
   return (
     <html
       lang={locale}
-      dir={dir}
+      dir="ltr"
       className={`${lora.variable} ${inter.variable} ${plexArabic.variable} ${markazi.variable} ${notoArabic.variable}`}
     >
       <body>
+        <LocaleHtmlSync />
         <Analytics />
         <ViewTransitions />
         <AppShell site={siteContent} dict={publicDict}>

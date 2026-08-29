@@ -19,6 +19,17 @@ export default function LoginPage() {
 
         <div className="mt-8 rounded-2xl border border-ink-10 bg-cream-card p-8 shadow-2">
           <LoginForm />
+          {/* Demo build only — there is no real backend. These credentials are
+              shown so the client can explore the admin. */}
+          <div className="mt-6 rounded-lg border border-dashed border-ink-20 bg-cream p-4 text-small text-ink-70">
+            <p className="font-semibold text-navy-deep">Demo login</p>
+            <p className="mt-1">
+              Email: <span className="font-mono">admin@kynder.com</span>
+            </p>
+            <p>
+              Password: <span className="font-mono">kynder2025</span>
+            </p>
+          </div>
         </div>
 
         <div className="mt-6 text-center text-small">

@@ -1,88 +1,77 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import Link from 'next/link';
+import { useState } from 'react';
 import { useToast } from '@/components/ui/toast';
-import { toggleCoachStatusAction, deleteCoachAction } from '@/lib/actions/coaches';
+import { useDemoStore } from '@/lib/demo/store';
+import type { DemoCoach } from '@/lib/demo/seed';
+import { Button, Field, Input, Textarea } from '@/components/ui';
+import { topics } from '@/data/topics';
 import { useT } from '@/i18n/client';
 
-interface Coach {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-  title: string | null;
-  avatar: string | null;
-  specialties: string | null;
-  isActive: boolean;
-  _count: { bookings: number };
-}
+type EditorState =
+  | { mode: 'closed' }
+  | { mode: 'create' }
+  | { mode: 'edit'; coach: DemoCoach };
 
-export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] }) {
+export function LiveCoachesList() {
   const { showToast } = useToast();
   const t = useT();
-  const [coaches, setCoaches] = useState(initialCoaches);
+  const { coaches, addCoach, updateCoach, deleteCoach, toggleCoachStatus } = useDemoStore();
   const [search, setSearch] = useState('');
-  const [isPending, startTransition] = useTransition();
+  const [editor, setEditor] = useState<EditorState>({ mode: 'closed' });
 
   const filtered = coaches.filter(
     (c) =>
       c.name.toLowerCase().includes(search.toLowerCase()) ||
       c.email.toLowerCase().includes(search.toLowerCase()) ||
       (c.title && c.title.toLowerCase().includes(search.toLowerCase())) ||
-      (c.specialties && c.specialties.toLowerCase().includes(search.toLowerCase()))
+      (c.specialties && c.specialties.toLowerCase().includes(search.toLowerCase())),
   );
 
-  const handleToggleStatus = (id: string, currentStatus: boolean, name: string) => {
-    startTransition(async () => {
-      try {
-        await toggleCoachStatusAction(id, currentStatus);
-        setCoaches((prev) =>
-          prev.map((c) => (c.id === id ? { ...c, isActive: !currentStatus } : c))
-        );
-        showToast({
-          type: 'success',
-          title: t('toast.statusChanged'),
-          message: t('toast.coachNowStatus', {
-            name,
-            status: !currentStatus ? t('statuses.active') : t('statuses.inactive'),
-          }),
-        });
-      } catch {
-        showToast({
-          type: 'error',
-          title: t('toast.failed'),
-          message: t('toast.couldNotChangeStatus'),
-        });
-      }
+  const handleToggleStatus = (c: DemoCoach) => {
+    toggleCoachStatus(c.id);
+    showToast({
+      type: 'success',
+      title: t('toast.statusChanged'),
+      message: t('toast.coachNowStatus', {
+        name: c.name,
+        status: !c.isActive ? t('statuses.active') : t('statuses.inactive'),
+      }),
     });
   };
 
-  const handleDelete = (id: string, name: string) => {
-    if (!confirm(t('coaches.confirmDelete', { name }))) return;
-
-    startTransition(async () => {
-      try {
-        const res = await deleteCoachAction(id);
-        if (res.error) {
-          showToast({ type: 'error', title: t('toast.actionFailed'), message: res.error });
-        } else {
-          setCoaches((prev) => prev.filter((c) => c.id !== id));
-          showToast({
-            type: 'info',
-            title: t('toast.coachRemoved'),
-            message: res.message || t('toast.coachDeleted', { name }),
-          });
-        }
-      } catch {
-        showToast({ type: 'error', title: t('toast.error'), message: t('toast.couldNotDelete') });
-      }
-    });
+  const handleDelete = (c: DemoCoach) => {
+    if (!confirm(t('coaches.confirmDelete', { name: c.name }))) return;
+    deleteCoach(c.id);
+    showToast({ type: 'info', title: t('toast.coachRemoved'), message: t('toast.coachDeleted', { name: c.name }) });
   };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const data = {
+      name: fd.get('name')?.toString().trim() ?? '',
+      email: fd.get('email')?.toString().trim() ?? '',
+      title: fd.get('title')?.toString() ?? '',
+      avatar: fd.get('avatar')?.toString() ?? '',
+      bio: fd.get('bio')?.toString() ?? '',
+      specialties: fd.get('specialties')?.toString() ?? '',
+    };
+    if (editor.mode === 'edit') {
+      updateCoach(editor.coach.id, data);
+      showToast({ type: 'success', title: t('common.save'), message: data.name });
+    } else {
+      addCoach({ ...data, role: 'COACH' });
+      showToast({ type: 'success', title: t('coachForm.createAccount'), message: data.name });
+    }
+    setEditor({ mode: 'closed' });
+  };
+
+  const editing = editor.mode === 'edit' ? editor.coach : null;
 
   return (
     <div className="space-y-6">
-      {/* Live Search & Filter Bar */}
+      {/* Search & Add Bar */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-ink-10 bg-cream-card p-4 shadow-1">
         <div className="relative flex-1 max-w-md">
           <input
@@ -102,9 +91,13 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
           )}
         </div>
 
-        <div className="text-small font-semibold uppercase tracking-eyebrow text-ink-60">
-          {t('coaches.showing', { shown: filtered.length, total: coaches.length })}
-          {isPending && <span className="ms-2 text-terracotta-text animate-pulse">{t('common.syncing')}</span>}
+        <div className="flex items-center gap-4">
+          <span className="text-small font-semibold uppercase tracking-eyebrow text-ink-60">
+            {t('coaches.showing', { shown: filtered.length, total: coaches.length })}
+          </span>
+          <Button type="button" variant="primary" size="sm" onClick={() => setEditor({ mode: 'create' })}>
+            + {t('coaches.addNew')}
+          </Button>
         </div>
       </div>
 
@@ -131,13 +124,11 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
                 </tr>
               ) : (
                 filtered.map((c) => (
-                  <tr
-                    key={c.id}
-                    className="hover:bg-cream/40 transition-colors duration-fast"
-                  >
+                  <tr key={c.id} className="hover:bg-cream/40 transition-colors duration-fast">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         {c.avatar ? (
+                          // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={c.avatar}
                             alt={c.name}
@@ -157,16 +148,12 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
                     <td className="px-6 py-4">
                       <span
                         className={`inline-block rounded-md px-2.5 py-0.5 text-small font-semibold ${
-                          c.role === 'ADMIN'
-                            ? 'bg-purple-100 text-purple-800'
-                            : 'bg-info-soft text-info'
+                          c.role === 'ADMIN' ? 'bg-purple-100 text-purple-800' : 'bg-info-soft text-info'
                         }`}
                       >
                         {t(`roles.${c.role}`)}
                       </span>
-                      <div className="mt-1 text-small text-ink-70">
-                        {c.title || t('coaches.defaultTitle')}
-                      </div>
+                      <div className="mt-1 text-small text-ink-70">{c.title || t('coaches.defaultTitle')}</div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex max-w-xs flex-wrap gap-1">
@@ -186,38 +173,33 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
                     </td>
                     <td className="px-6 py-4 font-semibold text-navy-deep">
                       <span className="rounded-full bg-ink-10 px-2.5 py-0.5 text-small">
-                        {t('dashboard.sessionsCount', { count: c._count.bookings })}
+                        {t('dashboard.sessionsCount', { count: c.bookingsCount })}
                       </span>
                     </td>
                     <td className="px-6 py-4">
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-small font-semibold ${
-                          c.isActive
-                            ? 'bg-success-soft text-success'
-                            : 'bg-ink-10 text-ink'
+                          c.isActive ? 'bg-success-soft text-success' : 'bg-ink-10 text-ink'
                         }`}
                       >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            c.isActive ? 'bg-success' : 'bg-ink-40'
-                          }`}
-                        />
+                        <span className={`h-1.5 w-1.5 rounded-full ${c.isActive ? 'bg-success' : 'bg-ink-40'}`} />
                         {c.isActive ? t('statuses.active') : t('statuses.inactive')}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-end space-x-2">
-                      <Link
-                        href={`/admin/coaches/${c.id}`}
+                      <button
+                        type="button"
+                        onClick={() => setEditor({ mode: 'edit', coach: c })}
                         className="inline-block rounded-md border border-ink-20 bg-cream px-3 py-1.5 text-small font-semibold text-navy-deep hover:bg-cream-card btn-press transition-colors"
                       >
                         {t('common.edit')}
-                      </Link>
+                      </button>
 
                       {c.role !== 'ADMIN' && (
                         <>
                           <button
                             type="button"
-                            onClick={() => handleToggleStatus(c.id, c.isActive, c.name)}
+                            onClick={() => handleToggleStatus(c)}
                             className="rounded-md border border-ink-20 bg-cream px-3 py-1.5 text-small font-semibold text-ink-70 hover:bg-cream-card btn-press transition-colors"
                           >
                             {c.isActive ? t('coaches.deactivate') : t('coaches.activate')}
@@ -225,7 +207,7 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
 
                           <button
                             type="button"
-                            onClick={() => handleDelete(c.id, c.name)}
+                            onClick={() => handleDelete(c)}
                             className="rounded-md border border-danger-soft bg-danger-soft px-3 py-1.5 text-small font-semibold text-danger hover:border-danger btn-press transition-colors"
                           >
                             {t('common.delete')}
@@ -240,6 +222,63 @@ export function LiveCoachesList({ initialCoaches }: { initialCoaches: Coach[] })
           </table>
         </div>
       </div>
+
+      {/* Add / Edit modal */}
+      {editor.mode !== 'closed' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/40 p-4">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-ink-10 bg-cream-card p-8 shadow-2">
+            <div className="mb-6 flex items-center justify-between border-b border-ink-10 pb-4">
+              <h2 className="font-display text-h3 font-bold text-navy-deep">
+                {editing ? t('coachForm.editTitle', { name: editing.name }) : t('coachForm.newTitle')}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setEditor({ mode: 'closed' })}
+                className="text-body font-bold text-ink-60 hover:text-navy-deep"
+              >
+                &times;
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <Field label={t('coachForm.fullName')} htmlFor="name">
+                <Input id="name" name="name" required defaultValue={editing?.name ?? ''} className="bg-cream" />
+              </Field>
+              <Field label={t('coachForm.email')} htmlFor="email">
+                <Input id="email" name="email" type="email" required defaultValue={editing?.email ?? ''} className="bg-cream" />
+              </Field>
+              <Field label={t('coachForm.title')} htmlFor="title">
+                <Input id="title" name="title" defaultValue={editing?.title ?? ''} className="bg-cream" />
+              </Field>
+              <Field label={t('coachForm.avatarUrl')} htmlFor="avatar">
+                <Input id="avatar" name="avatar" defaultValue={editing?.avatar ?? ''} className="bg-cream" />
+              </Field>
+              <Field label={t('coachForm.bio')} htmlFor="bio">
+                <Textarea id="bio" name="bio" rows={4} defaultValue={editing?.bio ?? ''} className="bg-cream" />
+              </Field>
+              <Field label={t('coachForm.specialties')} htmlFor="specialties">
+                <Input id="specialties" name="specialties" defaultValue={editing?.specialties ?? ''} className="bg-cream" />
+                <p className="mt-2 text-small text-ink-60">
+                  {t('coachForm.availableTopics', { slugs: topics.map((tp) => tp.slug).join(', ') })}
+                </p>
+              </Field>
+
+              <div className="flex justify-end gap-4 border-t border-ink-10 pt-6">
+                <button
+                  type="button"
+                  onClick={() => setEditor({ mode: 'closed' })}
+                  className="rounded-lg border border-ink-20 px-6 py-2.5 text-body font-semibold text-ink-70 hover:bg-cream"
+                >
+                  {t('coachForm.cancel')}
+                </button>
+                <Button type="submit" variant="primary" size="md">
+                  {editing ? t('coachForm.saveChanges') : t('coachForm.createAccount')}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

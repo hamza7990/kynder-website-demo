@@ -6,7 +6,6 @@ import { contact } from '@/data/contact';
 import { usePublicT } from '@/i18n/public/client';
 import { isBlank, isValidEmail } from '@/lib/validation';
 import { track } from '@/lib/analytics';
-import { submitContactMessage } from '@/lib/actions/contact';
 
 type FieldName = 'name' | 'email' | 'message';
 type Errors = Partial<Record<FieldName, string>>;
@@ -48,19 +47,11 @@ export function ContactForm() {
       return;
     }
     setStatus('submitting');
-    try {
-      // Saves to the database via a server action. Success is shown ONLY when the
-      // record was actually written — a failed save reports an error, never "sent".
-      const res = await submitContactMessage(values);
-      if (res.success) {
-        setStatus('success');
-        track('contact_submitted');
-      } else {
-        setStatus('error');
-      }
-    } catch {
-      setStatus('error');
-    }
+    // Static demo: there is no backend to persist the message. We simulate a
+    // successful send so the form's success state can be reviewed. A real build
+    // would POST to a server action / form endpoint here.
+    setStatus('success');
+    track('contact_submitted');
   };
 
   const statusMessage =

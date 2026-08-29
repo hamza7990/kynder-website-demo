@@ -1,16 +1,13 @@
 /**
- * Server-side content resolver.
+ * Content resolver (static-demo edition).
  *
  * Public pages, the Header and the Footer read their copy through these
- * functions. Each one reads the database first and FALLS BACK to the static
- * copy in `src/data` when a record is missing OR the database is unreachable —
- * a failed query never throws here, it just returns the shipped defaults.
- *
- * `cache()` dedupes the single settings query across every call within one
- * request, so a page that reads site + home + about content hits the DB once.
+ * functions. In this static / GitHub-Pages build there is NO database: every
+ * resolver returns the shipped seed copy from `src/data` (Arabic drafts under
+ * `/ar` via `pa`). The functions stay `async` + `cache()`-wrapped so the call
+ * sites are unchanged and could be re-pointed at a real backend later.
  */
 import { cache } from 'react';
-import { db } from './db';
 import { site as staticSite } from '@/data/site';
 import {
   hero as staticHero,
@@ -32,16 +29,10 @@ import { questions as staticQuestions, type Question } from '@/data/questions';
 import type { Locale } from '@/i18n/config';
 import { pa } from '@/lib/i18n/pick-ar';
 
-/** Load all site settings into a plain map. Returns {} if the DB is unreachable. */
+/** No database in the static build — settings are always empty, so every
+ * `pick()` below resolves to its seed fallback. */
 const getSettings = cache(async (): Promise<Record<string, string>> => {
-  try {
-    const rows = await db.siteSetting.findMany();
-    const map: Record<string, string> = {};
-    for (const row of rows) map[row.key] = row.value;
-    return map;
-  } catch {
-    return {};
-  }
+  return {};
 });
 
 /** DB value if present and non-empty, otherwise the static fallback. */
@@ -186,38 +177,21 @@ export interface FounderProfile {
 }
 
 /**
- * Published founder profiles for /about, ordered. Returns whatever is published:
- * two, one, or none — the page must render all three gracefully. Arabic title/bio
- * prefer the *Ar columns, falling back to English (never blank). On a DB error we
- * return the shipped founder (Shereen) so /about is never accidentally empty; a
- * reachable DB with zero published rows correctly returns [] (the "none" state).
+ * Founder profiles for /about. Static build ships the founder (Shereen) from the
+ * seed about copy so /about is never empty. `locale` is accepted for call-site
+ * compatibility; the seed founder carries no separate Arabic record here.
  */
 export const getFoundersContent = cache(
-  async (locale: Locale = 'en'): Promise<FounderProfile[]> => {
-    try {
-      const rows = await db.user.findMany({
-        where: { published: true },
-        orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }],
-        select: { id: true, name: true, title: true, titleAr: true, bio: true, bioAr: true, avatar: true },
-      });
-      return rows.map((r) => ({
-        id: r.id,
-        name: r.name,
-        title: r.title ? preferAr(locale, r.titleAr, r.title) : null,
-        bio: r.bio ? preferAr(locale, r.bioAr, r.bio) : null,
-        portrait: r.avatar && r.avatar.trim().length > 0 ? r.avatar : null,
-      }));
-    } catch {
-      return [
-        {
-          id: 'shereen',
-          name: 'Dr Shereen Williams',
-          title: staticAbout.intro,
-          bio: `${staticAbout.bio}\n\n${staticAbout.credentials}`,
-          portrait: staticAbout.portrait,
-        },
-      ];
-    }
+  async (_locale: Locale = 'en'): Promise<FounderProfile[]> => {
+    return [
+      {
+        id: 'shereen',
+        name: 'Dr Shereen Williams',
+        title: staticAbout.intro,
+        bio: `${staticAbout.bio}\n\n${staticAbout.credentials}`,
+        portrait: staticAbout.portrait,
+      },
+    ];
   },
 );
 
@@ -252,18 +226,7 @@ function pickSteps(locale: Locale, stepsAr: string | null | undefined, stepsEn: 
 }
 
 export const getQuestionsContent = cache(async (locale: Locale = 'en'): Promise<Question[]> => {
-  try {
-    const rows = await db.question.findMany({ orderBy: { order: 'asc' } });
-    if (rows.length === 0) return staticFallbackQuestions(locale);
-    return rows.map((r) => ({
-      no: r.no,
-      question: preferAr(locale, r.questionAr, r.question),
-      pillar: r.pillar as Question['pillar'],
-      steps: pickSteps(locale, r.stepsAr, r.steps),
-    }));
-  } catch {
-    return staticFallbackQuestions(locale);
-  }
+  return staticFallbackQuestions(locale);
 });
 
 // DB unreachable → the shipped English copy. Static data carries no Arabic in A2,
@@ -279,18 +242,7 @@ function staticFallbackQuestions(locale: Locale): Question[] {
 
 // ─── Topics ─────────────────────────────────────────────────────────────────
 export const getTopicsContent = cache(async (locale: Locale = 'en'): Promise<Topic[]> => {
-  try {
-    const rows = await db.topic.findMany({ orderBy: { order: 'asc' } });
-    if (rows.length === 0) return staticFallbackTopics(locale);
-    return rows.map((r) => ({
-      slug: r.slug,
-      title: preferAr(locale, r.titleAr, r.title),
-      blurb: preferAr(locale, r.blurbAr, r.blurb),
-      cluster: r.cluster as Cluster,
-    }));
-  } catch {
-    return staticFallbackTopics(locale);
-  }
+  return staticFallbackTopics(locale);
 });
 
 function staticFallbackTopics(locale: Locale): Topic[] {

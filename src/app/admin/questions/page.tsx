@@ -1,19 +1,63 @@
-import { db } from '@/lib/db';
+'use client';
+
 import { PageHeader } from '@/components/dashboard/page-header';
 import { Button, Field, Input } from '@/components/ui';
-import {
-  updateQuestionAction,
-  createQuestionAction,
-  deleteQuestionAction,
-} from '@/lib/actions/cms';
+import { useDemoStore } from '@/lib/demo/store';
+import { useToast } from '@/components/ui/toast';
 import { pillars } from '@/data/questions';
-import { getI18n } from '@/i18n/server';
+import { useT } from '@/i18n/client';
 
-export default async function AdminQuestionsPage() {
-  const { t } = await getI18n();
-  const questionsList = await db.question.findMany({
-    orderBy: { order: 'asc' },
-  });
+function collectSteps(fd: FormData, prefix: string): string[] {
+  const out: string[] = [];
+  for (let i = 1; i <= 5; i += 1) {
+    const v = fd.get(`${prefix}${i}`)?.toString().trim() ?? '';
+    if (v) out.push(v);
+  }
+  return out;
+}
+
+function parseJsonArray(json: string | null): string[] {
+  if (!json) return [];
+  try {
+    const parsed: unknown = JSON.parse(json);
+    return Array.isArray(parsed) ? parsed.map((s) => String(s)) : [];
+  } catch {
+    return [];
+  }
+}
+
+export default function AdminQuestionsPage() {
+  const t = useT();
+  const { questions, addQuestion, updateQuestion, deleteQuestion } = useDemoStore();
+  const { showToast } = useToast();
+
+  const handleCreate = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    addQuestion({
+      no: fd.get('no')?.toString() ?? '',
+      question: fd.get('question')?.toString() ?? '',
+      pillar: fd.get('pillar')?.toString() ?? 'COURAGE',
+      steps: JSON.stringify(collectSteps(fd, 'step')),
+    });
+    showToast({ type: 'success', title: t('questions.publish'), message: fd.get('question')?.toString() ?? '' });
+    e.currentTarget.reset();
+  };
+
+  const handleUpdate = (id: string) => (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const stepsAr = collectSteps(fd, 'stepAr');
+    const questionAr = fd.get('questionAr')?.toString().trim() ?? '';
+    updateQuestion(id, {
+      question: fd.get('question')?.toString() ?? '',
+      pillar: fd.get('pillar')?.toString() ?? 'COURAGE',
+      steps: JSON.stringify(collectSteps(fd, 'step')),
+      questionAr: questionAr || null,
+      stepsAr: stepsAr.length > 0 ? JSON.stringify(stepsAr) : null,
+    });
+    showToast({ type: 'success', title: t('common.save'), message: '' });
+  };
 
   return (
     <div className="space-y-10">
@@ -23,27 +67,15 @@ export default async function AdminQuestionsPage() {
         badge={t('questions.badge')}
       />
 
-      {/* Add New Question Section */}
+      {/* Add New Question */}
       <div className="rounded-2xl border border-ink-10 bg-cream-card p-8 shadow-1">
         <h2 className="border-b border-ink-10 pb-3 font-display text-h3 font-bold text-navy-deep">
           + {t('questions.addHeading')}
         </h2>
-        <form
-          action={async (formData: FormData) => {
-            'use server';
-            await createQuestionAction(formData);
-          }}
-          className="mt-6 space-y-6"
-        >
+        <form onSubmit={handleCreate} className="mt-6 space-y-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <Field label={t('questions.number')} htmlFor="new_no">
-              <Input
-                id="new_no"
-                name="no"
-                placeholder={t('questions.numberPlaceholder')}
-                required
-                className="bg-cream"
-              />
+              <Input id="new_no" name="no" placeholder={t('questions.numberPlaceholder')} required className="bg-cream" />
             </Field>
 
             <Field label={t('questions.pillar')} htmlFor="new_pillar">
@@ -63,13 +95,7 @@ export default async function AdminQuestionsPage() {
           </div>
 
           <Field label={t('questions.questionText')} htmlFor="new_question">
-            <Input
-              id="new_question"
-              name="question"
-              required
-              placeholder={t('questions.questionTextPlaceholder')}
-              className="bg-cream"
-            />
+            <Input id="new_question" name="question" required placeholder={t('questions.questionTextPlaceholder')} className="bg-cream" />
           </Field>
 
           <div className="space-y-3">
@@ -77,12 +103,7 @@ export default async function AdminQuestionsPage() {
               {t('questions.stepsLabel')}
             </label>
             {[1, 2, 3, 4, 5].map((stepNum) => (
-              <Input
-                key={stepNum}
-                name={`step${stepNum}`}
-                placeholder={t('questions.stepPlaceholder', { n: stepNum })}
-                className="bg-cream"
-              />
+              <Input key={stepNum} name={`step${stepNum}`} placeholder={t('questions.stepPlaceholder', { n: stepNum })} className="bg-cream" />
             ))}
           </div>
 
@@ -92,34 +113,20 @@ export default async function AdminQuestionsPage() {
         </form>
       </div>
 
-      {/* Existing Questions List */}
+      {/* Existing Questions */}
       <div className="space-y-6">
         <h2 className="font-display text-h3 font-bold text-navy-deep">
-          {t('questions.activeHeading', { count: questionsList.length })}
+          {t('questions.activeHeading', { count: questions.length })}
         </h2>
 
         <div className="space-y-6">
-          {questionsList.map((q) => {
-            let stepsArr: string[] = [];
-            try {
-              stepsArr = JSON.parse(q.steps);
-            } catch {
-              stepsArr = [];
-            }
-            let stepsArArr: string[] = [];
-            try {
-              stepsArArr = q.stepsAr ? JSON.parse(q.stepsAr) : [];
-            } catch {
-              stepsArArr = [];
-            }
-            // "Untranslated" = no Arabic authored yet for either field.
+          {questions.map((q) => {
+            const stepsArr = parseJsonArray(q.steps);
+            const stepsArArr = parseJsonArray(q.stepsAr);
             const untranslated = !q.questionAr && stepsArArr.length === 0;
 
             return (
-              <div
-                key={q.id}
-                className="rounded-2xl border border-ink-10 bg-cream-card p-6 shadow-1 transition-colors hover:border-ink-20"
-              >
+              <div key={q.id} className="rounded-2xl border border-ink-10 bg-cream-card p-6 shadow-1 transition-colors hover:border-ink-20">
                 <div className="flex items-center justify-between border-b border-ink-10 pb-3 mb-4">
                   <div className="flex items-center gap-3">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-deep font-display font-bold text-cream text-sm">
@@ -135,38 +142,20 @@ export default async function AdminQuestionsPage() {
                     ) : null}
                   </div>
 
-                  <form
-                    action={async () => {
-                      'use server';
-                      await deleteQuestionAction(q.id);
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => deleteQuestion(q.id)}
+                    className="rounded-md border border-danger-soft bg-danger-soft px-3 py-1 text-small font-semibold text-danger hover:border-danger transition-colors"
                   >
-                    <button
-                      type="submit"
-                      className="rounded-md border border-danger-soft bg-danger-soft px-3 py-1 text-small font-semibold text-danger hover:border-danger transition-colors"
-                    >
-                      {t('common.delete')}
-                    </button>
-                  </form>
+                    {t('common.delete')}
+                  </button>
                 </div>
 
-                <form
-                  action={async (formData: FormData) => {
-                    'use server';
-                    await updateQuestionAction(q.id, formData);
-                  }}
-                  className="space-y-4"
-                >
+                <form onSubmit={handleUpdate(q.id)} className="space-y-4">
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                     <div className="md:col-span-3">
                       <Field label={t('questions.question')} htmlFor={`q_${q.id}`}>
-                        <Input
-                          id={`q_${q.id}`}
-                          name="question"
-                          defaultValue={q.question}
-                          required
-                          className="bg-cream font-medium"
-                        />
+                        <Input id={`q_${q.id}`} name="question" defaultValue={q.question} required className="bg-cream font-medium" />
                       </Field>
                     </div>
 
@@ -193,44 +182,22 @@ export default async function AdminQuestionsPage() {
                       {t('questions.stepsShort')}
                     </label>
                     {[0, 1, 2, 3, 4].map((idx) => (
-                      <Input
-                        key={idx}
-                        name={`step${idx + 1}`}
-                        defaultValue={stepsArr[idx] || ''}
-                        placeholder={t('questions.stepShortPlaceholder', { n: idx + 1 })}
-                        className="bg-cream text-small"
-                      />
+                      <Input key={idx} name={`step${idx + 1}`} defaultValue={stepsArr[idx] || ''} placeholder={t('questions.stepShortPlaceholder', { n: idx + 1 })} className="bg-cream text-small" />
                     ))}
                   </div>
 
-                  {/* Arabic (A3) — optional. Blank stays NULL and the public site
-                      falls back to English; the badge above flags it untranslated. */}
                   <div dir="rtl" className="space-y-2 rounded-lg border border-dashed border-ink-20 bg-cream/50 p-3">
                     <label className="block text-small font-semibold uppercase tracking-eyebrow text-ink-70">
                       {t('common.arabic')}
                     </label>
                     <Field label={t('questions.questionArField')} htmlFor={`qar_${q.id}`}>
-                      <Input
-                        id={`qar_${q.id}`}
-                        name="questionAr"
-                        lang="ar"
-                        defaultValue={q.questionAr ?? ''}
-                        placeholder={t('questions.questionArPlaceholder')}
-                        className="bg-cream font-arabic-body text-small"
-                      />
+                      <Input id={`qar_${q.id}`} name="questionAr" lang="ar" defaultValue={q.questionAr ?? ''} placeholder={t('questions.questionArPlaceholder')} className="bg-cream font-arabic-body text-small" />
                     </Field>
                     <label className="block pt-1 text-small font-semibold uppercase tracking-eyebrow text-ink-70">
                       {t('questions.stepsArShort')}
                     </label>
                     {[0, 1, 2, 3, 4].map((idx) => (
-                      <Input
-                        key={idx}
-                        name={`stepAr${idx + 1}`}
-                        lang="ar"
-                        defaultValue={stepsArArr[idx] || ''}
-                        placeholder={t('questions.stepArPlaceholder', { n: idx + 1 })}
-                        className="bg-cream font-arabic-body text-small"
-                      />
+                      <Input key={idx} name={`stepAr${idx + 1}`} lang="ar" defaultValue={stepsArArr[idx] || ''} placeholder={t('questions.stepArPlaceholder', { n: idx + 1 })} className="bg-cream font-arabic-body text-small" />
                     ))}
                   </div>
 

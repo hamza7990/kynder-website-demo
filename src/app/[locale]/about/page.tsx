@@ -24,8 +24,7 @@ export async function generateMetadata({
   return buildPageMetadata(pageSeo.about, heading, loc);
 }
 
-// Rendered per request so founder-profile edits appear immediately.
-export const dynamic = 'force-dynamic';
+// Static export: prerendered from the shipped seed founder copy.
 
 const isRenderable = (v: string | null): v is string => !!v && /^(https?:\/\/|\/)/.test(v);
 
