@@ -7,7 +7,7 @@ name: Deploy static demo to GitHub Pages
 on:
   push:
     branches:
-      - feat/static-client-demo
+      - main
   workflow_dispatch:
 
 permissions:
@@ -37,8 +37,8 @@ jobs:
       - name: Build static export
         run: npm run build
         env:
-          # Project Pages are served from https://<user>.github.io/kynder-website/
-          NEXT_PUBLIC_BASE_PATH: /kynder-website
+          # Project Pages are served from https://<user>.github.io/kynder-website-demo/
+          NEXT_PUBLIC_BASE_PATH: /kynder-website-demo
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
